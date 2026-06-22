@@ -8,48 +8,71 @@ const posts = (await getCollection("blog"))
   .slice(0, 3);
 ---
 
-<BaseLayout title="AI 大模型研究笔记">
+<BaseLayout
+  title="于鸿嘉 | AI 大模型研究与实践"
+  description="一个面向 AI 大模型、智能体与 Prompt 工作流的个人研究项目站。"
+>
   <header class="shell hero">
     <div>
-      <div class="eyebrow"><span class="dot"></span><span>AI 大模型 · 学习研究 · 工具实践</span></div>
-      <h1>记录我对 <span class="gradient">AI 大模型</span> 的长期研究。</h1>
-      <p class="lead">这里沉淀国内外大模型观察、工具使用经验、Prompt 与 Agent 方法论，以及考研阶段的 AI 学习路径。它不是新闻搬运，而是面向长期认知升级的个人知识库。</p>
+      <div class="eyebrow"><span class="dot"></span><span>AI Model Research · Agent Workflow · Personal Lab</span></div>
+      <h1>把大模型研究，沉淀成可展示的<span class="gradient">作品系统</span>。</h1>
+      <p class="lead">这里不是随手记录的博客，而是我的 AI 研究与实践档案：持续追踪国内外主流大模型，拆解模型能力边界，验证真实使用场景，并把 Prompt、Agent 与学习方法沉淀为可复用的知识资产。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/skill/">查看 Skill 项目</a>
+        <a class="btn" href="/blog/">阅读研究文章</a>
+      </div>
     </div>
     <aside class="hero-panel">
-      <div class="metric"><b>01</b><span>追踪主流模型、厂商格局和技术路线。</span></div>
-      <div class="metric"><b>02</b><span>记录真实使用场景、提示词方法和效率工作流。</span></div>
-      <div class="metric"><b>03</b><span>把行业交流和学习思考沉淀为可复用文章。</span></div>
+      <div class="metric"><b>01</b><span>模型观察：关注主流模型能力、产品生态与技术路线。</span></div>
+      <div class="metric"><b>02</b><span>实践验证：把大模型用于学习、检索、写作、代码与智能体任务。</span></div>
+      <div class="metric"><b>03</b><span>方法沉淀：将经验整理为文章、工作流与可复用 Skill。</span></div>
     </aside>
   </header>
 
-  <section class="shell" id="topics">
+  <section class="shell" id="work">
     <div class="section-head">
-      <h2>核心栏目</h2>
-      <p>先用几个稳定栏目搭起内容框架，后续每篇文章都能自然归档。</p>
+      <h2>实践成果</h2>
+      <p>以项目化方式展示我对 AI 大模型的理解、使用和内容沉淀能力。</p>
     </div>
     <div class="grid">
+      <a class="card" href="/skill/">
+        <p class="kicker">Codex Skill</p>
+        <h3>AI Model Research Blogger</h3>
+        <p>设计一个面向 AI 研究写作的专属 Skill，将模型观察、行业交流、工具实践转化为结构化博客文章。</p>
+        <div class="tags"><span class="tag">Skill 设计</span><span class="tag">知识工作流</span></div>
+      </a>
       <article class="card">
-        <h3>模型观察</h3>
-        <p>对 ChatGPT、Claude、Gemini、DeepSeek、通义、Kimi 等模型进行能力、生态和趋势分析。</p>
-        <div class="tags"><span class="tag">模型对比</span><span class="tag">产业趋势</span></div>
+        <p class="kicker">Research System</p>
+        <h3>大模型观察框架</h3>
+        <p>从能力维度、任务场景、生态成熟度和使用成本四个角度，建立适合长期跟踪的大模型分析框架。</p>
+        <div class="tags"><span class="tag">模型分类</span><span class="tag">产业观察</span></div>
       </article>
       <article class="card">
-        <h3>工具实践</h3>
-        <p>记录大模型在学习、写作、代码、检索、多模态和智能体任务中的真实使用方法。</p>
+        <p class="kicker">Workflow</p>
+        <h3>Prompt / Agent 实践方法</h3>
+        <p>围绕学习、写作、代码辅助和信息检索，沉淀可复制的提示词结构与智能体任务拆解方法。</p>
         <div class="tags"><span class="tag">Prompt</span><span class="tag">Agent</span></div>
       </article>
-      <article class="card">
-        <h3>学习路径</h3>
-        <p>面向考研和长期研究，梳理人工智能基础、论文阅读、实验复现和知识体系。</p>
-        <div class="tags"><span class="tag">考研</span><span class="tag">AI 学习</span></div>
-      </article>
+    </div>
+  </section>
+
+  <section class="shell" id="topics">
+    <div class="section-head">
+      <h2>研究主题</h2>
+      <p>内容围绕“模型能力、工具实践、学习路径、行业趋势”四条线展开。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature"><strong>模型能力评估</strong><span>推理、长文本、代码、多模态、中文语境表现。</span></div>
+      <div class="feature"><strong>产品与生态观察</strong><span>OpenAI、Anthropic、Google、DeepSeek、通义、Kimi 等方向。</span></div>
+      <div class="feature"><strong>AI 学习工作流</strong><span>考研阶段的知识整理、论文阅读、复盘与效率提升。</span></div>
+      <div class="feature"><strong>智能体实践</strong><span>任务规划、工具调用、文件处理、内容生产与自动化。</span></div>
     </div>
   </section>
 
   <section class="shell">
     <div class="section-head">
-      <h2>最新文章</h2>
-      <p>文章用 Markdown 写在 `src/content/blog`，发布很轻。</p>
+      <h2>最新研究文章</h2>
+      <p>每篇文章都尽量回答一个具体问题，而不是泛泛而谈。</p>
     </div>
     <div class="post-list">
       {posts.map((post) => (
@@ -67,12 +90,11 @@ const posts = (await getCollection("blog"))
 
   <section class="shell" id="about">
     <div class="section-head">
-      <h2>关于这个博客</h2>
-      <p>它会和你的简历互相支撑：简历展示能力，博客证明长期积累。</p>
+      <h2>关于这个站点</h2>
+      <p>它是简历之外的证据链：简历说明我会什么，博客展示我如何持续学习、研究和输出。</p>
     </div>
-    <article class="card">
-      <h3>写作定位</h3>
-      <p>以大三学生和研究生备考者的视角，持续记录 AI 大模型的技术演进、产品实践和产业观察。文章强调结构化、可复用、可追踪，避免只停留在感想层面。</p>
+    <article class="card wide">
+      <p>我目前是大三学生，正在准备研究生阶段的进一步学习。这个站点用于持续沉淀我对 AI 大模型、智能体和 AI 工具生态的理解。相比“写感想”，我更希望这里呈现的是可追踪的学习过程、可复用的方法框架，以及能够支撑未来研究方向的作品积累。</p>
     </article>
   </section>
 </BaseLayout>

@@ -3,40 +3,44 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="AI Model Research Blogger Skill - 于鸿嘉"
-  description="一个用于把 AI 大模型研究笔记、模型观察、工具实践和行业交流整理成专业博客文章的 Codex Skill。"
+  title="AI Model Research Blogger | Skill 项目"
+  description="一个用于将 AI 大模型观察、工具实践与行业交流整理为专业博客文章的 Codex Skill 项目。"
 >
   <main class="shell article">
-    <p class="eyebrow"><span class="dot"></span><span>Codex Skill</span></p>
+    <p class="eyebrow"><span class="dot"></span><span>Project Case Study</span></p>
     <h1>AI Model Research Blogger</h1>
-    <p class="lead">这是我为 AI 大模型研究写作设计的专属 Skill，用来把碎片化观察、工具使用经验和行业交流内容整理成可发布的结构化博客文章。</p>
+    <p class="lead">一个面向 AI 大模型研究写作的 Codex Skill：把零散笔记、模型体验、行业交流和工具实践，转化为可发布、可归档、可复用的专业文章。</p>
 
-    <h2>它解决什么问题</h2>
-    <p>AI 领域信息更新很快，单纯收藏链接很难形成长期积累。这个 Skill 的目标是把模型观察、使用体验、Prompt 方法、Agent 工作流和学习路径转化为稳定的文章结构，帮助我持续沉淀个人知识体系。</p>
+    <section class="case-grid">
+      <div class="case-card"><strong>定位</strong><span>AI 研究写作助手</span></div>
+      <div class="case-card"><strong>对象</strong><span>模型观察、Prompt、Agent、工具实践</span></div>
+      <div class="case-card"><strong>输出</strong><span>Markdown 博客文章与结构化大纲</span></div>
+    </section>
 
-    <h2>适用场景</h2>
+    <h2>项目背景</h2>
+    <p>AI 大模型信息密度高、变化快，只靠收藏链接和零散聊天记录，很难形成长期积累。这个 Skill 的目标，是把“我看过、用过、交流过”的内容变成结构化资产：每一次模型体验、工具测试或行业观点，都可以被整理为一篇可发布的文章。</p>
+
+    <h2>核心能力</h2>
     <ul>
-      <li>把一个 AI 模型的使用体验整理成博客文章。</li>
-      <li>对比国内外主流大模型的能力差异和应用场景。</li>
-      <li>将 Prompt 或 Agent 工作流沉淀为可复用方法论。</li>
-      <li>把行业交流和个人观察整理为结构化思考。</li>
-      <li>围绕考研和 AI 学习路径输出阶段性复盘。</li>
+      <li><strong>文章定位：</strong>根据输入内容判断适合写成模型观察、工具实践、模型对比、行业交流还是学习路径。</li>
+      <li><strong>结构生成：</strong>自动组织标题、摘要、章节、标签和结论，让文章具备成熟博客的阅读体验。</li>
+      <li><strong>表达校准：</strong>区分事实、个人观察和推测，避免把未经验证的信息写成绝对判断。</li>
+      <li><strong>风格统一：</strong>保持专业、清晰、有判断力的中文表达，避免空泛口号和过度包装。</li>
     </ul>
 
-    <h2>核心工作流</h2>
+    <h2>工作流设计</h2>
     <ol>
-      <li>识别文章类型：模型观察、工具实践、模型对比、行业交流或学习路径。</li>
-      <li>提取关键信息：目标读者、核心观点、相关模型、使用场景和证据材料。</li>
-      <li>生成 Markdown：包含标题、摘要、发布日期、标签和正文结构。</li>
-      <li>校准表达：区分事实、个人观察和推测，避免过度包装。</li>
-      <li>输出可发布文章：适配个人 AI 研究博客。</li>
+      <li>输入：一段模型体验、行业交流记录、Prompt 方法或学习笔记。</li>
+      <li>分类：识别文章类型和目标读者。</li>
+      <li>提炼：抓取核心问题、关键观点、证据材料和可复用方法。</li>
+      <li>生成：输出带 frontmatter 的 Markdown 草稿。</li>
+      <li>校对：检查标题、摘要、事实边界、标签和结尾 takeaway。</li>
     </ol>
 
-    <h2>Skill 触发方式</h2>
-    <p>在支持 Codex Skills 的环境中，可以这样使用：</p>
-    <pre><code>Use $ai-model-research-blogger 把我这段 AI 模型观察写成一篇博客文章。</code></pre>
+    <h2>使用示例</h2>
+    <pre><code>Use $ai-model-research-blogger 把我对 DeepSeek、Claude 和 ChatGPT 的使用体验整理成一篇模型对比文章。</code></pre>
 
-    <h2>设计原则</h2>
-    <p>这个 Skill 强调专业、清晰和可验证。它不追求空泛的宏大叙事，而是把个人学习、工具实践和行业观察变成有结构、有观点、有复用价值的内容资产。</p>
+    <h2>项目价值</h2>
+    <p>这个 Skill 不只是“帮我写文章”，而是一个知识生产流程的雏形。它把 AI 工具使用、内容表达、研究方法和个人品牌建设连接起来，让博客不再只是展示页面，而是持续产生研究输出的系统。</p>
   </main>
 </BaseLayout>
