@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="文章 - AI 大模型研究笔记">
+  <main class="shell article">
+    <p class="eyebrow"><span class="dot"></span><span>All Posts</span></p>
+    <h1>文章归档</h1>
+    <p class="lead">模型观察、工具实践、Prompt 方法论、行业交流和学习路径都会沉淀在这里。</p>
+    <section>
+      <div class="post-list">
+        {posts.map((post) => (
+          <a class="post-row" href={`/blog/${post.slug}/`}>
+            <time class="date" datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString("zh-CN")}</time>
+            <div>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+              <div class="tags">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

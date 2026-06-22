@@ -1,0 +1,54 @@
+---
+import "../styles/global.css";
+
+const { title = "AI Model Notes", description = "面向 AI 大模型的学习、研究与实践博客。" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="author" content="于鸿嘉" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="AI 大模型研究笔记" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "于鸿嘉",
+      url: "https://jackyyhhjj.github.io",
+      sameAs: ["https://github.com/jackyyhhjj"],
+      knowsAbout: ["AI 大模型", "Prompt Engineering", "Agent Workflow", "人工智能学习"]
+    })} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="shell nav-inner">
+        <a class="brand" href="/">
+          <span class="mark">AI</span>
+          <span>大模型研究笔记</span>
+        </a>
+        <div class="links">
+          <a href="/">首页</a>
+          <a href="/blog/">文章</a>
+          <a href="/skill/">Skill</a>
+          <a href="/#topics">主题</a>
+          <a href="/#about">关于</a>
+        </div>
+      </div>
+    </nav>
+    <slot />
+    <footer class="footer">
+      <div class="shell">Built for AI research, model practice, and long-term learning.</div>
+    </footer>
+  </body>
+</html>

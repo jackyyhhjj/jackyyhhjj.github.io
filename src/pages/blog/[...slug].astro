@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog")).filter((post) => !post.data.draft);
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} - AI 大模型研究笔记`} description={post.data.description}>
+  <main class="shell article">
+    <a class="eyebrow" href="/blog/"><span class="dot"></span><span>返回文章</span></a>
+    <h1>{post.data.title}</h1>
+    <p class="lead">{post.data.description}</p>
+    <div class="tags">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+    <Content />
+  </main>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="AI 大模型研究笔记">
+  <header class="shell hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span>AI 大模型 · 学习研究 · 工具实践</span></div>
+      <h1>记录我对 <span class="gradient">AI 大模型</span> 的长期研究。</h1>
+      <p class="lead">这里沉淀国内外大模型观察、工具使用经验、Prompt 与 Agent 方法论，以及考研阶段的 AI 学习路径。它不是新闻搬运，而是面向长期认知升级的个人知识库。</p>
+    </div>
+    <aside class="hero-panel">
+      <div class="metric"><b>01</b><span>追踪主流模型、厂商格局和技术路线。</span></div>
+      <div class="metric"><b>02</b><span>记录真实使用场景、提示词方法和效率工作流。</span></div>
+      <div class="metric"><b>03</b><span>把行业交流和学习思考沉淀为可复用文章。</span></div>
+    </aside>
+  </header>
+
+  <section class="shell" id="topics">
+    <div class="section-head">
+      <h2>核心栏目</h2>
+      <p>先用几个稳定栏目搭起内容框架，后续每篇文章都能自然归档。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>模型观察</h3>
+        <p>对 ChatGPT、Claude、Gemini、DeepSeek、通义、Kimi 等模型进行能力、生态和趋势分析。</p>
+        <div class="tags"><span class="tag">模型对比</span><span class="tag">产业趋势</span></div>
+      </article>
+      <article class="card">
+        <h3>工具实践</h3>
+        <p>记录大模型在学习、写作、代码、检索、多模态和智能体任务中的真实使用方法。</p>
+        <div class="tags"><span class="tag">Prompt</span><span class="tag">Agent</span></div>
+      </article>
+      <article class="card">
+        <h3>学习路径</h3>
+        <p>面向考研和长期研究，梳理人工智能基础、论文阅读、实验复现和知识体系。</p>
+        <div class="tags"><span class="tag">考研</span><span class="tag">AI 学习</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="shell">
+    <div class="section-head">
+      <h2>最新文章</h2>
+      <p>文章用 Markdown 写在 `src/content/blog`，发布很轻。</p>
+    </div>
+    <div class="post-list">
+      {posts.map((post) => (
+        <a class="post-row" href={`/blog/${post.slug}/`}>
+          <time class="date" datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString("zh-CN")}</time>
+          <div>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+            <div class="tags">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell" id="about">
+    <div class="section-head">
+      <h2>关于这个博客</h2>
+      <p>它会和你的简历互相支撑：简历展示能力，博客证明长期积累。</p>
+    </div>
+    <article class="card">
+      <h3>写作定位</h3>
+      <p>以大三学生和研究生备考者的视角，持续记录 AI 大模型的技术演进、产品实践和产业观察。文章强调结构化、可复用、可追踪，避免只停留在感想层面。</p>
+    </article>
+  </section>
+</BaseLayout>
