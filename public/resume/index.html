@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#152331">
+  <meta name="theme-color" content="#f6f4fa">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="于鸿嘉的求职简历与工程作品。查看 AI 应用、软件开发、STM32 嵌入式项目、竞赛获奖和 PDF 简历。">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <a class="skip-link" href="#main">跳到简历正文</a>
   <header class="site-header">
     <div class="frame navigation">
-      <a class="signature" href="#top" aria-label="返回页首"><span class="signature-mark" aria-hidden="true"><i></i><i></i><i></i></span><span data-field="name">于鸿嘉</span></a>
+      <a class="signature" href="#top" aria-label="返回页首"><span class="signature-mark" aria-hidden="true">YH</span><span data-field="name">于鸿嘉</span></a>
       <nav aria-label="简历导航">
         <a href="#featured" data-nav="featured">重点作品</a>
         <a href="#work" data-nav="projects">项目档案</a>
@@ -35,9 +35,9 @@
     <div class="hero-band">
     <section class="hero frame" id="top" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="hero-role"><span aria-hidden="true"></span><span data-field="role">AI 应用 / 软件开发 / 嵌入式工程</span></p>
         <h1 id="name" data-field="name">于鸿嘉</h1>
         <p class="hero-latin" data-field="latinName"></p>
+        <p class="hero-role" data-field="role">AI 应用 / 软件开发 / 嵌入式工程</p>
         <p class="hero-education" id="hero-education" hidden></p>
         <p class="hero-summary" data-field="summary"></p>
         <div class="hero-links">
@@ -45,8 +45,16 @@
           <a class="text-link" href="https://github.com/jackyyhhjj" data-href="githubUrl">GitHub</a>
           <a class="text-link" data-href="blogUrl" hidden>技术博客</a>
         </div>
+        <section id="awards" class="award-section" aria-labelledby="award-title" hidden>
+          <h2 id="award-title">获奖经历</h2>
+          <ul id="award-list" class="award-list"></ul>
+        </section>
       </div>
       <figure class="hero-graphic" aria-labelledby="hero-graphic-caption">
+        <div class="graphic-intro">
+          <p>交互实验</p>
+          <a href="#featured" data-nav="featured">查看实验结果</a>
+        </div>
         <div class="graphic-toolbar">
           <div class="graphic-modes" role="group" aria-label="选择原理演示">
             <button type="button" data-plot="attention" aria-pressed="true">因果注意力</button>
@@ -58,12 +66,9 @@
           <div class="graphic-background" aria-hidden="true"></div>
           <p class="graphic-heading"><span id="graphic-label">注意力掩码</span><output id="graphic-value">查询 16 / 29</output></p>
           <canvas id="attention-field" aria-hidden="true"></canvas>
+          <span class="threshold-label" aria-hidden="true">示意阈值</span>
           <span class="graphic-axis graph-key" id="plot-x" aria-hidden="true">键位置</span>
           <span class="graphic-axis graph-query" id="plot-y" aria-hidden="true">查询位置</span>
-          <span class="graphic-cross cross-one" aria-hidden="true">+</span>
-          <span class="graphic-cross cross-two" aria-hidden="true">+</span>
-          <span class="graphic-cross cross-three" aria-hidden="true">+</span>
-          <span class="graphic-cross cross-four" aria-hidden="true">+</span>
         </div>
         <div class="graphic-scrub">
           <label for="plot-position" id="plot-position-label">查询位置</label>
@@ -74,16 +79,8 @@
     </section>
     </div>
 
-    <section id="awards" class="frame award-section" aria-labelledby="award-title" hidden>
-      <div class="award-intro">
-        <h2 id="award-title">获奖经历</h2>
-      </div>
-      <ul id="award-list" class="award-list"></ul>
-    </section>
-
     <section id="featured" class="frame section feature-section" aria-labelledby="featured-title" hidden>
       <div class="section-heading">
-        <p class="section-label"><span aria-hidden="true"></span>重点项目</p>
         <h2 id="featured-title" data-featured="title"></h2>
       </div>
       <div class="feature-grid">
@@ -149,8 +146,7 @@
 
     <section class="frame section profile-section" id="profile" aria-labelledby="profile-title" hidden>
       <div class="section-heading profile-heading">
-        <p class="section-label"><span aria-hidden="true"></span>教育与技能</p>
-        <h2 id="profile-title">个人背景</h2>
+        <h2 id="profile-title">教育与技能</h2>
       </div>
       <div class="profile-grid" id="profile-grid">
         <div id="education-block" hidden><h3>教育背景</h3><div id="education-list"></div></div>

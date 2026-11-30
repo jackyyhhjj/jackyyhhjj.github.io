@@ -2,7 +2,7 @@ window.RESUME_DATA = {
   "name": "于鸿嘉",
   "latinName": "Hongjia Yu",
   "role": "AI 应用 / 软件开发 / 嵌入式工程",
-  "summary": "做过校园事务智能体、STM32 农业大棚检测系统和模型训练实验，也在 GitHub 维护项目与技术博客。",
+  "summary": "做过 Python 业务流程与回归验证、STM32 农业大棚检测和模型训练。GitHub 收录项目代码、实验结果与交互演示。",
   "contactEmail": "xingchenyuhongjia66@gmail.com",
   "githubUrl": "https://github.com/jackyyhhjj",
   "blogUrl": "https://jackyyhhjj.github.io/",
@@ -21,28 +21,29 @@ window.RESUME_DATA = {
   ],
   "skills": [
     {
-      "label": "模型训练",
+      "label": "软件与测试",
       "items": [
-        "Python",
-        "PyTorch",
-        "Transformers / PEFT",
-        "LoRA SFT / DPO"
+        "Python / SQLite",
+        "Git / GitHub",
+        "接口调用与日志",
+        "固定用例回归"
       ]
     },
     {
-      "label": "应用与嵌入式",
+      "label": "嵌入式实践",
+      "items": [
+        "STM32 / Keil",
+        "工程配置、下载与调试",
+        "环境检测原型"
+      ]
+    },
+    {
+      "label": "AI 应用与模型",
       "items": [
         "检索与工具调用",
-        "Streamlit / SQLite",
-        "STM32 / Keil 课程实践"
-      ]
-    },
-    {
-      "label": "工程与评测",
-      "items": [
-        "Git / GitHub",
-        "MediaPipe / OpenCV",
-        "固定测试集与对照实验"
+        "PyTorch / Transformers",
+        "LoRA SFT / DPO",
+        "MediaPipe"
       ]
     }
   ],

@@ -257,7 +257,7 @@ function drawWorkbench() {
   const reading = document.getElementById('graphic-value');
   const xAxis = document.getElementById('plot-x');
   const yAxis = document.getElementById('plot-y');
-  const palettes = ['#264152', '#3f7490', '#64a9c3', '#9ddbec', '#e4f9fe'];
+  const palettes = ['#48385b', '#755ba5', '#a288db', '#c8b0f5', '#f1dfff'];
   const dimension = 29;
   const curve = Array.from({ length: 101 }, (_, i) => {
     const t = i / 100;
@@ -299,7 +299,7 @@ function drawWorkbench() {
     const yStep = height / dimension;
     const dotScale = Math.min(xStep, yStep);
     const layers = palettes.map(() => new Path2D());
-    context.fillStyle = '#83d6ed25';
+    context.fillStyle = '#ff997e26';
     context.fillRect(0, (active + 0.09) * yStep, (active + 1) * xStep, yStep * 0.82);
     for (let row = 0; row < dimension; row += 1) {
       for (let key = 0; key < dimension; key += 1) {
@@ -318,6 +318,12 @@ function drawWorkbench() {
       context.fillStyle = palettes[i];
       context.fill(path);
     });
+    const endX = (active + .5) * xStep;
+    const endY = (active + .5) * yStep;
+    context.beginPath();
+    context.fillStyle = '#ff997e';
+    context.arc(endX, endY, dotScale * .42, 0, Math.PI * 2);
+    context.fill();
   }
 
   function paintSensor(now) {
@@ -330,7 +336,7 @@ function drawWorkbench() {
 
     context.beginPath();
     context.setLineDash([6, 5]);
-    context.strokeStyle = '#e3be7aae';
+    context.strokeStyle = '#ff997ebf';
     context.moveTo(0, y(threshold));
     context.lineTo(width, y(threshold));
     context.stroke();
@@ -340,22 +346,22 @@ function drawWorkbench() {
     series.moveTo(x(0), y(curve[0]));
     curve.forEach((value, i) => series.lineTo(x(i), y(value)));
     context.lineWidth = 2.2;
-    context.strokeStyle = '#91d5e7';
+    context.strokeStyle = '#c2a9f7';
     context.stroke(series);
     series.lineTo(x(100), height);
     series.lineTo(x(0), height);
     series.closePath();
     const fill = context.createLinearGradient(0, height * .25, 0, height);
-    fill.addColorStop(0, '#74cfea35');
-    fill.addColorStop(1, '#74cfea02');
+    fill.addColorStop(0, '#b897f749');
+    fill.addColorStop(1, '#b897f702');
     context.fillStyle = fill;
     context.fill(series);
-    const color = active ? '#ead49d' : '#beecf7';
+    const color = active ? '#ff997e' : '#ebd8ff';
     context.fillStyle = color;
     context.beginPath();
     context.arc(x(at), y(curve[at]), 4.5 + (Math.sin(now / 360) + 1) * .8, 0, Math.PI * 2);
     context.fill();
-    context.fillStyle = active ? '#e4c27b18' : '#91d5e71a';
+    context.fillStyle = active ? '#ff997e2a' : '#c2a9f729';
     context.fillRect(x(at) - 1, 0, 2, height);
     context.lineWidth = 1;
   }
