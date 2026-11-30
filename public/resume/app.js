@@ -1,6 +1,7 @@
 'use strict';
 
 const data = window.RESUME_DATA || {};
+const trackNames = { ai: 'AI 应用', embedded: '嵌入式', software: '软件开发' };
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
@@ -54,8 +55,10 @@ function loadFeatured(featured) {
 
 function loadProjects(projects, writing) {
   const projectList = document.getElementById('project-list');
+  const filters = Array.from(document.querySelectorAll('[data-project-filter]'));
   for (const project of projects) {
     const row = element('article', 'project-row');
+    row.dataset.track = Object.hasOwn(trackNames, project.track) ? project.track : '';
     const body = element('div', 'project-main');
     body.append(element('h3', '', project.title));
     if (project.summary) body.append(element('p', 'project-summary', project.summary));
@@ -66,7 +69,10 @@ function loadProjects(projects, writing) {
     tags.setAttribute('aria-label', '项目技术');
     populateList(tags, project.tags);
     body.append(evidence, tags);
-    row.append(element('p', 'case-category', project.category), body);
+    const meta = element('div', 'project-meta');
+    if (row.dataset.track) meta.append(element('span', 'track-caption', trackNames[row.dataset.track]));
+    if (project.category) meta.append(element('p', 'case-category', project.category));
+    row.append(meta, body);
 
     const link = element('a', 'text-link project-action', project.linkLabel || '项目详情');
     if (setLink(link, project.url)) {
@@ -74,6 +80,28 @@ function loadProjects(projects, writing) {
       row.append(link);
     }
     projectList.append(row);
+  }
+
+  if (projects.length) {
+    const rows = Array.from(projectList.children);
+    const toolbar = document.getElementById('work-toolbar');
+    const output = document.getElementById('project-count');
+    const available = new Set(rows.map((row) => row.dataset.track).filter(Boolean));
+    filters.forEach((button) => {
+      const filter = button.dataset.projectFilter;
+      button.hidden = filter !== 'all' && !available.has(filter);
+      button.addEventListener('click', () => {
+        filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        let visible = 0;
+        rows.forEach((row) => {
+          row.hidden = filter !== 'all' && row.dataset.track !== filter;
+          if (!row.hidden) visible += 1;
+        });
+        output.value = `${visible} 个项目`;
+      });
+    });
+    output.value = `${rows.length} 个项目`;
+    toolbar.hidden = available.size === 0;
   }
 
   if (writing.length) {
@@ -90,6 +118,24 @@ function loadProjects(projects, writing) {
   document.getElementById('work').hidden = projects.length === 0 && writing.length === 0;
 }
 
+function loadAwards(awards) {
+  if (!Array.isArray(awards) || !awards.length) return;
+  const list = document.getElementById('award-list');
+  for (const award of awards) {
+    if (typeof award !== 'string' || !award.trim()) continue;
+    const item = element('li', 'award-item');
+    const title = award.trim();
+    if (title.endsWith('金奖')) {
+      const mark = element('span', 'award-mark', '金奖');
+      item.append(mark, element('strong', 'award-name', title.slice(0, -2).trim().replace(/[·／/—-]+$/, '').trim()));
+    } else {
+      item.append(element('strong', 'award-name', title));
+    }
+    list.append(item);
+  }
+  document.getElementById('awards').hidden = !list.childElementCount;
+}
+
 function loadProfile(education, skills) {
   const educationList = document.getElementById('education-list');
   for (const entry of education) {
@@ -103,6 +149,12 @@ function loadProfile(education, skills) {
       row.append(element('p', '', entry.details));
     }
     educationList.append(row);
+  }
+  const heroEducation = document.getElementById('hero-education');
+  const current = education[0];
+  if (current) {
+    heroEducation.textContent = [current.school, current.degree, current.dates].filter(Boolean).join(' / ');
+    heroEducation.hidden = !heroEducation.textContent;
   }
 
   const skillsList = document.getElementById('skills-list');
@@ -134,6 +186,7 @@ function renderResume() {
   }
 
   if (data.featured?.title) loadFeatured(data.featured);
+  loadAwards(data.awards);
   loadProjects(data.projects || [], data.writing || []);
   loadProfile(data.education || [], data.skills || []);
   document.querySelectorAll('[data-nav]').forEach((link) => {
@@ -188,21 +241,47 @@ function attachDemo() {
   update();
 }
 
-function drawAttention() {
+function drawWorkbench() {
   const canvas = document.getElementById('attention-field');
   const context = canvas.getContext('2d');
   if (!context) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const control = document.getElementById('attention-motion');
-  const palettes = ['#424b45', '#7e8d80', '#ccbd9f', '#f29876', '#ffd1a1'];
+  const modes = Array.from(document.querySelectorAll('[data-plot]'));
+  const panel = document.getElementById('graphic-panel');
+  const label = document.getElementById('graphic-label');
+  const caption = document.getElementById('hero-graphic-caption');
+  const position = document.getElementById('plot-position');
+  const positionLabel = document.getElementById('plot-position-label');
+  const reading = document.getElementById('graphic-value');
+  const xAxis = document.getElementById('plot-x');
+  const yAxis = document.getElementById('plot-y');
+  const palettes = ['#264152', '#3f7490', '#64a9c3', '#9ddbec', '#e4f9fe'];
   const dimension = 29;
+  const curve = Array.from({ length: 101 }, (_, i) => {
+    const t = i / 100;
+    return .25 + .48 * t + .08 * Math.sin(t * 10 - .65) + .045 * Math.sin(t * 31 + .6);
+  });
+  const threshold = .55;
+  const viewOptions = {
+    attention: {
+      name: '注意力掩码', slider: '查询位置', x: '键位置', y: '查询位置',
+      caption: '移动滑杆选择一个查询。高亮点是该查询可以访问的键位置。',
+      min: 1, max: dimension, value: 16,
+    },
+    sensor: {
+      name: '模拟传感器信号', slider: '采样进度', x: '采样进度', y: '信号强度',
+      caption: '模拟采样曲线。移动滑杆，比较传感器读数与示意阈值。',
+      min: 0, max: 100, value: 62,
+    },
+  };
+  let view = 'attention';
   let width = 0;
   let height = 0;
   let frame = 0;
   let previousTime = 0;
   let visible = true;
-  let pointerRow = -1;
   let playRequested = null;
 
   function playing() {
@@ -214,44 +293,80 @@ function drawAttention() {
     control.querySelector('span').textContent = playing() ? '暂停动效' : '播放动效';
   }
 
+  function paintAttention(now) {
+    const active = Number(position.value) - 1;
+    const xStep = width / dimension;
+    const yStep = height / dimension;
+    const dotScale = Math.min(xStep, yStep);
+    const layers = palettes.map(() => new Path2D());
+    context.fillStyle = '#83d6ed25';
+    context.fillRect(0, (active + 0.09) * yStep, (active + 1) * xStep, yStep * 0.82);
+    for (let row = 0; row < dimension; row += 1) {
+      for (let key = 0; key < dimension; key += 1) {
+        const gap = row - key;
+        const pulse = (Math.sin(0.73 * key - 0.63 * row - now / 1400) + 1) / 2;
+        const energy = gap >= 0 ? 0.19 + 0.42 * Math.exp(-gap / 4.8) + 0.2 * pulse + (row === active ? .39 : 0) : 0;
+        const tone = Math.min(palettes.length - 1, Math.floor(energy * palettes.length));
+        const x = (key + 0.5) * xStep;
+        const y = (row + 0.5) * yStep;
+        const radius = dotScale * (gap >= 0 ? Math.min(0.4, 0.1 + energy * 0.29) : 0.06);
+        layers[tone].moveTo(x + radius, y);
+        layers[tone].arc(x, y, radius, 0, Math.PI * 2);
+      }
+    }
+    layers.forEach((path, i) => {
+      context.fillStyle = palettes[i];
+      context.fill(path);
+    });
+  }
+
+  function paintSensor(now) {
+    const inset = 11;
+    const chartWidth = width - inset * 2;
+    const x = (step) => inset + step / 100 * chartWidth;
+    const y = (value) => height * (0.91 - 0.78 * value);
+    const at = Number(position.value);
+    const active = curve[at] >= threshold;
+
+    context.beginPath();
+    context.setLineDash([6, 5]);
+    context.strokeStyle = '#e3be7aae';
+    context.moveTo(0, y(threshold));
+    context.lineTo(width, y(threshold));
+    context.stroke();
+    context.setLineDash([]);
+
+    const series = new Path2D();
+    series.moveTo(x(0), y(curve[0]));
+    curve.forEach((value, i) => series.lineTo(x(i), y(value)));
+    context.lineWidth = 2.2;
+    context.strokeStyle = '#91d5e7';
+    context.stroke(series);
+    series.lineTo(x(100), height);
+    series.lineTo(x(0), height);
+    series.closePath();
+    const fill = context.createLinearGradient(0, height * .25, 0, height);
+    fill.addColorStop(0, '#74cfea35');
+    fill.addColorStop(1, '#74cfea02');
+    context.fillStyle = fill;
+    context.fill(series);
+    const color = active ? '#ead49d' : '#beecf7';
+    context.fillStyle = color;
+    context.beginPath();
+    context.arc(x(at), y(curve[at]), 4.5 + (Math.sin(now / 360) + 1) * .8, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = active ? '#e4c27b18' : '#91d5e71a';
+    context.fillRect(x(at) - 1, 0, 2, height);
+    context.lineWidth = 1;
+  }
+
   function render(now) {
     frame = 0;
-    if (now - previousTime > 30 || !now) {
+    if (now - previousTime > 33 || !now) {
       previousTime = now;
-      const active = pointerRow >= 0 ? pointerRow : Math.floor(15 + 8 * Math.sin(now / 3000));
-      const xStep = width / dimension;
-      const yStep = height / dimension;
-      const dotScale = Math.min(xStep, yStep);
       context.clearRect(0, 0, width, height);
-
-      context.fillStyle = '#ff9b7026';
-      context.fillRect(0, (active + 0.12) * yStep, (active + 1) * xStep, yStep * 0.76);
-
-      for (let tone = 0; tone < palettes.length; tone += 1) {
-        context.beginPath();
-        context.fillStyle = palettes[tone];
-
-        for (let row = 0; row < dimension; row += 1) {
-          for (let key = 0; key < dimension; key += 1) {
-            const gap = row - key;
-            const unmasked = gap >= 0;
-            const phase = 0.73 * key - 0.63 * row - now / 1850;
-            const signal = (Math.sin(phase) + 1) / 2;
-            const diagonal = Math.exp(-gap / 4.8);
-            const rowFocus = row === active ? 0.31 : 0;
-            const energy = unmasked ? 0.12 + 0.46 * diagonal + 0.25 * signal + rowFocus : 0;
-            const level = Math.min(palettes.length - 1, Math.floor(energy * palettes.length));
-            if (level !== tone) continue;
-
-            const x = (key + 0.5) * xStep;
-            const y = (row + 0.5) * yStep;
-            const radius = dotScale * (unmasked ? Math.min(0.38, 0.095 + energy * 0.29) : 0.065);
-            context.moveTo(x + radius, y);
-            context.arc(x, y, radius, 0, Math.PI * 2);
-          }
-        }
-        context.fill();
-      }
+      if (view === 'attention') paintAttention(now);
+      else paintSensor(now);
     }
 
     if (visible && !document.hidden && playing()) frame = window.requestAnimationFrame(render);
@@ -273,11 +388,40 @@ function drawAttention() {
     refresh();
   }
 
-  canvas.addEventListener('pointermove', (event) => {
-    if (!height || !playing()) return;
-    pointerRow = Math.max(0, Math.min(dimension - 1, Math.floor(event.offsetY / height * dimension)));
+  function updatePosition() {
+    const at = Number(position.value);
+    if (view === 'attention') reading.value = `查询 ${at} / ${dimension}`;
+    else reading.value = curve[at] >= threshold ? '达到阈值' : '低于阈值';
+    position.setAttribute('aria-valuetext', view === 'attention' ? reading.value : `第 ${at} 个采样，${reading.value}`);
+    refresh();
+  }
+
+  function setView(nextView) {
+    viewOptions[view].value = Number(position.value);
+    view = nextView;
+    const config = viewOptions[view];
+    panel.dataset.view = view;
+    label.textContent = config.name;
+    caption.textContent = config.caption;
+    xAxis.textContent = config.x;
+    yAxis.textContent = config.y;
+    position.min = config.min;
+    position.max = config.max;
+    position.value = config.value;
+    positionLabel.textContent = config.slider;
+    modes.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.plot === view)));
+    updatePosition();
+  }
+
+  modes.forEach((button) => button.addEventListener('click', () => setView(button.dataset.plot)));
+  position.addEventListener('input', updatePosition);
+  canvas.addEventListener('click', (event) => {
+    if (!height || !width) return;
+    position.value = view === 'attention'
+      ? Math.min(dimension, Math.floor(event.offsetY / height * dimension) + 1)
+      : Math.round(event.offsetX / width * 100);
+    updatePosition();
   });
-  canvas.addEventListener('pointerleave', () => { pointerRow = -1; });
   if ('ResizeObserver' in window) {
     new ResizeObserver(resize).observe(canvas);
   } else {
@@ -293,7 +437,6 @@ function drawAttention() {
   updateControl();
   control.addEventListener('click', () => {
     playRequested = !playing();
-    pointerRow = -1;
     updateControl();
     refresh();
   });
@@ -304,8 +447,9 @@ function drawAttention() {
   });
   document.addEventListener('visibilitychange', refresh);
   resize();
+  updatePosition();
 }
 
 renderResume();
 attachDemo();
-drawAttention();
+drawWorkbench();

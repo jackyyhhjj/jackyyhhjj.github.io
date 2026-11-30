@@ -1,12 +1,16 @@
 window.RESUME_DATA = {
   "name": "于鸿嘉",
   "latinName": "Hongjia Yu",
-  "role": "AI 工程 / 大模型实习",
-  "summary": "人工智能本科，实践方向为大模型后训练、检索与工具调用，以及模型推理。能独立复现课程项目的数据处理、训练和评测流程。",
+  "role": "AI 应用 / 软件开发 / 嵌入式工程",
+  "summary": "做过校园事务智能体、STM32 农业大棚检测系统和模型训练实验，也在 GitHub 维护项目与技术博客。",
   "contactEmail": "xingchenyuhongjia66@gmail.com",
   "githubUrl": "https://github.com/jackyyhhjj",
   "blogUrl": "https://jackyyhhjj.github.io/",
   "pdfUrl": "./resume.pdf",
+  "awards": [
+    "大学生创业大赛金奖",
+    "返家乡社会实践金奖"
+  ],
   "education": [
     {
       "school": "天津城建大学",
@@ -26,20 +30,19 @@ window.RESUME_DATA = {
       ]
     },
     {
-      "label": "AI 应用",
+      "label": "应用与嵌入式",
       "items": [
-        "检索增强",
-        "工具调用",
+        "检索与工具调用",
         "Streamlit / SQLite",
-        "MediaPipe / OpenCV"
+        "STM32 / Keil 课程实践"
       ]
     },
     {
       "label": "工程与评测",
       "items": [
         "Git / GitHub",
-        "固定测试集与对照实验",
-        "Macro-F1 与回归测试"
+        "MediaPipe / OpenCV",
+        "固定测试集与对照实验"
       ]
     }
   ],
@@ -80,8 +83,23 @@ window.RESUME_DATA = {
   },
   "projects": [
     {
+      "title": "STM32 农业大棚检测系统",
+      "category": "嵌入式实践",
+      "track": "embedded",
+      "summary": "用 STM32 系列单片机做农业大棚检测项目，围绕棚内环境监测完成原型。",
+      "evidence": [
+        "学习 STM32 与 Keil 工程的配置、下载和调试，理解从检测输入到单片机读取和观察结果的流程。"
+      ],
+      "tags": [
+        "STM32",
+        "Keil",
+        "环境检测"
+      ]
+    },
+    {
       "title": "Qwen2.5-0.5B 中文情感分类后训练",
       "category": "模型微调 · 课程实验",
+      "track": "ai",
       "summary": "在本地 GPU 上完成 LoRA SFT 与 DPO，保存适配器并验证重载。",
       "evidence": [
         "用 ChnSentiCorp 固定分层划分训练、验证和测试数据。将 LoRA 加在 q_proj / v_proj，约 0.22% 的模型参数参与训练。",
@@ -97,6 +115,7 @@ window.RESUME_DATA = {
     {
       "title": "校园事务智能体",
       "category": "检索增强 / 工具调用 · 课程项目",
+      "track": "ai",
       "summary": "为校园事务查询和办理构建可引用来源、可拒答、经人工确认后才写入的工作流。",
       "evidence": [
         "实现中文字符二元组 TF-IDF 检索、别名扩展与置信阈值，返回证据引用，对证据不足的问题拒答。",
@@ -113,6 +132,7 @@ window.RESUME_DATA = {
     {
       "title": "动语 · 连续手语句子识别",
       "category": "计算机视觉 · 课程项目",
+      "track": "ai",
       "summary": "使用 ISL-CSLTR 中的 492 段视频与 101 个句级标签，构建固定词表的连续手语识别演示。",
       "evidence": [
         "用 MediaPipe Holistic 提取序列关键点，在 PyTorch 中完成多尺度时序卷积与注意力池化的训练和推理。",
@@ -124,6 +144,36 @@ window.RESUME_DATA = {
         "OpenCV",
         "时序建模"
       ]
+    },
+    {
+      "title": "Agnes Local Agent",
+      "category": "公开 GitHub 项目",
+      "track": "software",
+      "summary": "可本地运行的中文智能体应用，接入 OpenAI 兼容接口，并支持对话记忆及 Node 后台定时任务。",
+      "evidence": [
+        "区分本地运行和公开部署场景，按模式管理对话数据。提供对话查询、定时执行和任务日志。"
+      ],
+      "url": "https://github.com/jackyyhhjj/agnes-local-agent",
+      "tags": [
+        "JavaScript",
+        "Node.js",
+        "API 集成"
+      ]
+    },
+    {
+      "title": "个人技术博客与互动作品集",
+      "category": "公开 GitHub 项目 · AI 协作",
+      "track": "software",
+      "summary": "使用 Astro 和 GitHub Pages 发布技术博客与简历。作品集展示可交互的 KV Cache 演示并支持 PDF 下载。",
+      "evidence": [
+        "用 GitHub Actions 构建和部署静态网页，提供项目原始数据、代码与简历下载入口。"
+      ],
+      "url": "https://github.com/jackyyhhjj/jackyyhhjj.github.io",
+      "tags": [
+        "Astro",
+        "GitHub Pages",
+        "Web Canvas"
+      ]
     }
   ],
   "writing": [
@@ -131,11 +181,6 @@ window.RESUME_DATA = {
       "title": "AI 大模型研究与实践",
       "summary": "记录模型工具、提示词工作流和实验实践。",
       "url": "https://jackyyhhjj.github.io/blog/"
-    },
-    {
-      "title": "Agnes Local Agent",
-      "summary": "已公开的本地桌面助手项目。",
-      "url": "https://github.com/jackyyhhjj/agnes-local-agent"
     }
   ]
 };

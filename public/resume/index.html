@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#152331">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="于鸿嘉的 AI 工程与大模型实习简历。查看课程实验、模型推理作品和 PDF 简历。">
+  <meta name="description" content="于鸿嘉的求职简历与工程作品。查看 AI 应用、软件开发、STM32 嵌入式项目、竞赛获奖和 PDF 简历。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="于鸿嘉 · AI 工程 / 大模型实习">
-  <meta property="og:description" content="于鸿嘉的 AI 工程与大模型实习简历。查看课程实验、模型推理作品和 PDF 简历。">
+  <meta property="og:title" content="于鸿嘉 · 简历与工程作品">
+  <meta property="og:description" content="人工智能本科。AI 应用、软件开发、嵌入式工程项目与竞赛获奖。">
   <meta property="og:url" content="https://jackyyhhjj.github.io/resume/">
   <link rel="canonical" href="https://jackyyhhjj.github.io/resume/">
-  <title>于鸿嘉 · AI 工程 / 大模型实习</title>
+  <title>于鸿嘉 · 简历与工程作品</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./site-data.js" defer></script>
   <script src="./app.js" defer></script>
@@ -22,20 +22,23 @@
     <div class="frame navigation">
       <a class="signature" href="#top" aria-label="返回页首"><span class="signature-mark" aria-hidden="true"><i></i><i></i><i></i></span><span data-field="name">于鸿嘉</span></a>
       <nav aria-label="简历导航">
-          <a href="#featured" data-nav="featured">重点项目</a>
-        <a href="#work" data-nav="projects">更多实践</a>
-        <a href="#profile" data-nav="profile">个人背景</a>
+        <a href="#featured" data-nav="featured">重点作品</a>
+        <a href="#work" data-nav="projects">项目档案</a>
+        <a href="#awards" data-nav="awards" hidden>获奖</a>
+        <a href="#profile" data-nav="profile">教育与技能</a>
       </nav>
       <a class="navigation-download" href="./resume.pdf" data-href="pdfUrl" download><span class="download-sign" aria-hidden="true"></span>PDF 简历</a>
     </div>
   </header>
 
   <main id="main">
+    <div class="hero-band">
     <section class="hero frame" id="top" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="hero-role"><span aria-hidden="true"></span><span data-field="role">AI 工程 / 大模型实习</span></p>
+        <p class="hero-role"><span aria-hidden="true"></span><span data-field="role">AI 应用 / 软件开发 / 嵌入式工程</span></p>
         <h1 id="name" data-field="name">于鸿嘉</h1>
         <p class="hero-latin" data-field="latinName"></p>
+        <p class="hero-education" id="hero-education" hidden></p>
         <p class="hero-summary" data-field="summary"></p>
         <div class="hero-links">
           <a class="primary-link" href="./resume.pdf" data-href="pdfUrl" download><span class="download-sign" aria-hidden="true"></span>下载 PDF 简历</a>
@@ -44,19 +47,38 @@
         </div>
       </div>
       <figure class="hero-graphic" aria-labelledby="hero-graphic-caption">
-        <div class="graphic-inner">
+        <div class="graphic-toolbar">
+          <div class="graphic-modes" role="group" aria-label="选择原理演示">
+            <button type="button" data-plot="attention" aria-pressed="true">因果注意力</button>
+            <button type="button" data-plot="sensor" aria-pressed="false">温室检测</button>
+          </div>
+          <button class="motion-control" type="button" id="attention-motion" hidden><i aria-hidden="true"></i><span>暂停动效</span></button>
+        </div>
+        <div class="graphic-inner" id="graphic-panel" data-view="attention">
           <div class="graphic-background" aria-hidden="true"></div>
-          <div class="graphic-heading"><span aria-hidden="true">ATTENTION</span><button type="button" id="attention-motion" hidden><i aria-hidden="true"></i><span>暂停动效</span></button></div>
+          <p class="graphic-heading"><span id="graphic-label">注意力掩码</span><output id="graphic-value">查询 16 / 29</output></p>
           <canvas id="attention-field" aria-hidden="true"></canvas>
-          <span class="graphic-axis graph-key" aria-hidden="true">KEY POSITION</span>
-          <span class="graphic-axis graph-query" aria-hidden="true">QUERY POSITION</span>
+          <span class="graphic-axis graph-key" id="plot-x" aria-hidden="true">键位置</span>
+          <span class="graphic-axis graph-query" id="plot-y" aria-hidden="true">查询位置</span>
           <span class="graphic-cross cross-one" aria-hidden="true">+</span>
           <span class="graphic-cross cross-two" aria-hidden="true">+</span>
           <span class="graphic-cross cross-three" aria-hidden="true">+</span>
           <span class="graphic-cross cross-four" aria-hidden="true">+</span>
         </div>
-        <figcaption id="hero-graphic-caption"><span>因果注意力示意</span><span>查询只能看到当前和之前的位置</span></figcaption>
+        <div class="graphic-scrub">
+          <label for="plot-position" id="plot-position-label">查询位置</label>
+          <input id="plot-position" type="range" min="1" max="29" value="16" aria-describedby="hero-graphic-caption">
+        </div>
+        <figcaption id="hero-graphic-caption">拖动滑杆查看每个查询可访问的位置。</figcaption>
       </figure>
+    </section>
+    </div>
+
+    <section id="awards" class="frame award-section" aria-labelledby="award-title" hidden>
+      <div class="award-intro">
+        <h2 id="award-title">获奖经历</h2>
+      </div>
+      <ul id="award-list" class="award-list"></ul>
     </section>
 
     <section id="featured" class="frame section feature-section" aria-labelledby="featured-title" hidden>
@@ -107,8 +129,16 @@
 
     <section class="frame section work-section" id="work" aria-labelledby="work-title" hidden>
       <div class="section-heading">
-        <p class="section-label"><span aria-hidden="true"></span>项目与笔记</p>
-        <h2 id="work-title">更多实践</h2>
+        <h2 id="work-title">项目档案</h2>
+      </div>
+      <div class="work-toolbar" id="work-toolbar" hidden>
+        <div class="work-filters" role="group" aria-label="筛选项目">
+          <button type="button" data-project-filter="all" aria-pressed="true">全部项目</button>
+          <button type="button" data-project-filter="ai" aria-pressed="false">AI 应用</button>
+          <button type="button" data-project-filter="embedded" aria-pressed="false">嵌入式</button>
+          <button type="button" data-project-filter="software" aria-pressed="false">软件开发</button>
+        </div>
+        <output id="project-count" aria-live="polite"></output>
       </div>
       <div class="project-list" id="project-list"></div>
       <details class="writing" id="writing" hidden>
@@ -132,7 +162,7 @@
 
   <footer class="site-footer">
     <div class="frame footer-content">
-      <div><strong data-field="name">于鸿嘉</strong><span data-field="role">AI 工程 / 大模型实习</span></div>
+      <div><strong data-field="name">于鸿嘉</strong><span data-field="role">AI 应用 / 软件开发 / 嵌入式工程</span></div>
       <div class="footer-links"><a id="contact-email" hidden></a><a href="https://github.com/jackyyhhjj" data-href="githubUrl">GitHub</a><a href="./resume.pdf" data-href="pdfUrl" download>PDF 简历</a><a href="#top">回到页首</a></div>
     </div>
   </footer>
