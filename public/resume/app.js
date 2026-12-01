@@ -1,7 +1,7 @@
 'use strict';
 
 const data = window.RESUME_DATA || {};
-const trackNames = { ai: 'AI 应用', embedded: '嵌入式', software: '软件开发' };
+const trackNames = { ai: 'AI 应用', embedded: '嵌入式', software: '软件与测试' };
 
 function element(tag, className, content) {
   const node = document.createElement(tag);

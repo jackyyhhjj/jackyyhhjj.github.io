@@ -1,8 +1,8 @@
 window.RESUME_DATA = {
   "name": "于鸿嘉",
   "latinName": "Hongjia Yu",
-  "role": "AI 应用 / 软件开发 / 嵌入式工程",
-  "summary": "做过 Python 业务流程与回归验证、STM32 农业大棚检测和模型训练。GitHub 收录项目代码、实验结果与交互演示。",
+  "role": "软件开发 / 测试开发 / AI 应用 / 嵌入式",
+  "summary": "实践过 Python 应用开发、接口联调与回归测试，也做过 STM32 环境检测和 Qwen 模型训练。GitHub 收录代码、实验结果和交互演示。",
   "contactEmail": "xingchenyuhongjia66@gmail.com",
   "githubUrl": "https://github.com/jackyyhhjj",
   "blogUrl": "https://jackyyhhjj.github.io/",
@@ -24,9 +24,9 @@ window.RESUME_DATA = {
       "label": "软件与测试",
       "items": [
         "Python / SQLite",
-        "Git / GitHub",
-        "接口调用与日志",
-        "固定用例回归"
+        "接口联调与日志排查",
+        "固定测试集与回归检查",
+        "Git / GitHub Actions"
       ]
     },
     {
@@ -84,6 +84,23 @@ window.RESUME_DATA = {
   },
   "projects": [
     {
+      "title": "校园事务智能体",
+      "category": "检索增强 / 工具调用 · 课程项目",
+      "track": "software",
+      "summary": "为校园事务查询和办理构建可引用来源、可拒答、经人工确认后才写入的工作流。",
+      "evidence": [
+        "实现中文字符二元组 TF-IDF 检索、别名扩展与置信阈值。在 24 条自建冻结用例上，检索与拒答命中由 20/24 提升至 23/24。",
+        "使用只读工具和状态机实现人工确认与 SQLite 幂等写入。通过 41 项核心检查、28 项独立检查和 12 项界面检查。"
+      ],
+      "tags": [
+        "Python",
+        "TF-IDF",
+        "Tool Calling",
+        "Streamlit",
+        "SQLite"
+      ]
+    },
+    {
       "title": "STM32 农业大棚检测系统",
       "category": "嵌入式实践",
       "track": "embedded",
@@ -111,23 +128,6 @@ window.RESUME_DATA = {
         "PEFT",
         "LoRA",
         "SFT / DPO"
-      ]
-    },
-    {
-      "title": "校园事务智能体",
-      "category": "检索增强 / 工具调用 · 课程项目",
-      "track": "ai",
-      "summary": "为校园事务查询和办理构建可引用来源、可拒答、经人工确认后才写入的工作流。",
-      "evidence": [
-        "实现中文字符二元组 TF-IDF 检索、别名扩展与置信阈值，返回证据引用，对证据不足的问题拒答。",
-        "封装只读工具，使用状态机控制确认和幂等保存。在 24 条自建冻结用例上，检索与拒答命中由 20/24 提升至 23/24。"
-      ],
-      "tags": [
-        "Python",
-        "TF-IDF",
-        "Tool Calling",
-        "Streamlit",
-        "SQLite"
       ]
     },
     {
