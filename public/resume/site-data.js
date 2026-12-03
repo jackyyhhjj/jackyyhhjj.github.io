@@ -84,6 +84,24 @@ window.RESUME_DATA = {
   },
   "projects": [
     {
+      "title": "慢病随访工作台",
+      "category": "全栈原型 · AI 协作作品",
+      "track": "software",
+      "summary": "用模拟数据完成医生建单、患者提交、医生办结、管理员查看记录的随访流程。",
+      "evidence": [
+        "使用 Spring Boot、Vue 3 和 MySQL 实现三角色工作台，按角色及记录归属限制访问。",
+        "在同一事务中更新状态并写入审计事件，以版本号处理并发提交。仓库提供流程测试及 Docker Compose、Nginx 本地运行方式。"
+      ],
+      "url": "https://github.com/jackyyhhjj/followup-workbench",
+      "tags": [
+        "Java 21",
+        "Spring Boot",
+        "Vue 3",
+        "MySQL",
+        "Docker Compose"
+      ]
+    },
+    {
       "title": "校园事务智能体",
       "category": "检索增强 / 工具调用 · 课程项目",
       "track": "software",
