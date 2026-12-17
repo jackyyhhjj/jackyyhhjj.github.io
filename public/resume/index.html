@@ -5,23 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>于鸿嘉 Hongjia Yu · AI 应用开发与软件工程</title>
 <meta name="description" content="天津城建大学人工智能本科，于鸿嘉的个人简历与项目源码。实时手势追踪、校园事务智能体、模型后训练与软件工程。">
-<link rel="stylesheet" href="folio.css?v=2">
-<script src="folio.js?v=2" defer>
+<link rel="stylesheet" href="folio.css?v=3">
+<script src="folio.js?v=3" defer>
 </script>
 </head>
 <body>
-<header><nav><a class="logo" href="#top" aria-label="于鸿嘉 首页">YH<span>.</span></a>
-<a href="#profile">能力</a><a href="#campus">经历</a><a href="#work">项目</a><a href="#contact">联系</a>
+
+<header><nav class="wrap"><a class="logo" href="#top" aria-label="于鸿嘉 首页"><span>YH</span> Hongjia Yu</a>
+<a href="#work">项目</a><a href="#profile">能力</a><a href="#experience">经历</a><a href="#contact">联系</a>
 <a class="pdf" href="resume.pdf" download>简历 <span>PDF</span> ↓</a></nav><div id="progress"></div></header>
-<main id="top"><div class="night"><div class="hero wrap">
-<div class="intro"><small><em></em> 2027 届　 /　 天津城建大学　 ·　 人工智能本科</small>
-<h1>于鸿嘉</h1><div class="latin">Hongjia Yu</div>
-<h2>AI 应用开发 <i>/</i> 软件工程</h2>
-<p>从实时手势追踪到校园事务智能体，我用计算机视觉和大语言模型开发交互应用，也做模型微调、性能评测与前后端联调。</p>
-<div class="buttons"><a class="primary" href="#work">浏览项目　↓</a><a href="https://github.com/jackyyhhjj">GitHub ↗</a><a href="#contact">联系我 ↘</a></div></div>
-<figure><canvas width="1000" height="900" aria-label="粒子交互示意图，移动指针改变视角"></canvas>
-<figcaption><div class="modes"><button data-mode="0" aria-pressed="true">流场</button><button data-mode="1" aria-pressed="false">掌间</button><button data-mode="2" aria-pressed="false">矩阵</button></div><button id="pause">暂停动效</button></figcaption></figure>
-</div></div><div class="wrap"><div class="prizes" id="awards">
+<main id="top" class="wrap">
+<div class="hero"><div class="intro">
+<small>天津城建大学　/　人工智能本科　/　2027 届</small>
+<h1>于鸿嘉<span>.</span></h1>
+<h2>AI 应用开发 <i>×</i> 软件工程</h2>
+<p>我用手势控制实时光效，也做能查流程、提交报修的校园智能体。关注大模型微调与推理优化。</p>
+<div class="buttons"><a class="primary" href="#work">查看 13 个项目　↓</a><a href="https://github.com/jackyyhhjj">GitHub ↗</a><a href="#contact">联系我 ↗</a></div>
+</div>
+<figure id="play">
+<div class="caption"><div><small>交互演示　/　掌间</small><h3>指尖光效</h3></div><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/palm">查看源码 ↗</a></div>
+<div class="stage" aria-label="拖动光效，模拟指尖移动。使用方向键也可调整位置" tabindex="0">
+<div class="hand"><img id="orb" src="art/fx2.jpg" alt="紫星黑洞">
+<svg viewBox="0 0 300 200" aria-hidden="true">
+<defs><linearGradient id="glove" x2=".3" y2="1"><stop stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity=".03"/></linearGradient></defs>
+<path fill="url(#glove)" stroke="currentColor" stroke-width="1.4" d="M86 204 Q73 183 55 154 Q47 144 43 127 L34 89 Q36 77 47 83 L65 109 L56 73 42 17 Q40 5 49 5 Q56 5 60 14 L85 71 96 87 Q94 71 104 69 Q112 67 121 81 Q128 71 140 82 L150 93 Q157 84 168 98 L193 134 Q200 145 202 162 L220 211Z"/>
+<g fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="1.3">
+<path d="M157 198 80 111 66 65 56 36 50 13M157 198 63 144 53 117 42 89M157 198 114 118 104 80 128 112 131 136M157 198 146 126 135 91 159 121 161 140M157 198 178 141 161 104 185 138 187 156M80 111 114 118 146 126 178 141M63 144 80 111 146 126 157 198"/>
+</g><circle cx="50" cy="13" r="3" fill="white"/><circle cx="56" cy="36" r="3" fill="white"/><circle cx="66" cy="65" r="3" fill="white"/><circle cx="80" cy="111" r="3" fill="white"/><circle cx="63" cy="144" r="3" fill="white"/><circle cx="53" cy="117" r="3" fill="white"/><circle cx="42" cy="89" r="3" fill="white"/><circle cx="114" cy="118" r="3" fill="white"/><circle cx="104" cy="80" r="3" fill="white"/><circle cx="128" cy="112" r="3" fill="white"/><circle cx="131" cy="136" r="3" fill="white"/><circle cx="146" cy="126" r="3" fill="white"/><circle cx="135" cy="91" r="3" fill="white"/><circle cx="159" cy="121" r="3" fill="white"/><circle cx="161" cy="140" r="3" fill="white"/><circle cx="178" cy="141" r="3" fill="white"/><circle cx="161" cy="104" r="3" fill="white"/><circle cx="185" cy="138" r="3" fill="white"/><circle cx="187" cy="156" r="3" fill="white"/><circle cx="157" cy="198" r="3" fill="white"/><circle cx="92" cy="171" r="3" fill="white"/></svg></div></div>
+<div class="hint">拖动光效模拟指尖移动</div>
+<div class="modes"><button data-mode="2" aria-pressed="true"><img alt="" src="art/fx2.jpg">紫星黑洞</button><button data-mode="0" aria-pressed="false"><img alt="" src="art/fx0.jpg">蓝焰电浆</button><button data-mode="1" aria-pressed="false"><img alt="" src="art/fx1.jpg">日轮法阵</button><button data-mode="3" aria-pressed="false"><img alt="" src="art/fx3.jpg">流萤星团</button><button id="pause" aria-label="暂停动效">Ⅱ</button></div></figure></div><div class="prizes" id="awards">
 <b>荣誉奖项</b>
 <span>大学生科技创新大赛金奖</span>
 <span>大学生创业大赛金奖</span>
@@ -29,9 +41,98 @@
 <span>校直播助农视频设计金奖</span>
 <span>校摄影大赛金奖</span>
 </div>
-<section id="profile">
+<section id="work">
 <div class="heading">
-<small>01 / PRACTICE</small>
+<small>01 / SELECTED WORK</small>
+<h2>项目作品</h2><a class="all" href="https://github.com/jackyyhhjj/applied-ai-lab">GitHub 作品库 ↗</a>
+</div>
+<div>
+<div class="filters">
+<button aria-pressed="true" data-type="0">全部 13</button>
+<button aria-pressed="false" data-type="1">AI 应用</button>
+<button aria-pressed="false" data-type="2">软件工程</button>
+<button aria-pressed="false" data-type="3">嵌入式</button>
+</div>
+<article class="feature" id="p1" data-kind="1">
+<div class="cover campus"><div class="ask">饭卡丢了怎么办？</div><div class="reply">先在校园卡服务页挂失，再携带学生证到明理楼一层服务台补卡。<br><b>↳ K3　校园卡挂失与补办 · 教学示例</b></div></div><div class="info"><small>课程项目  /  Python  /  SQLite</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/campus-agent">校园事务智能体  ·  知识检索与办理</a></h3>
+<p>用中文字符二元组 TF-IDF 检索，扩展别名并设置拒答阈值。以状态机控制人工确认，用 SQLite 防止重复办理。24 条固定用例中，检索与拒答命中由 <strong>20 条增至 23 条</strong>。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/campus-agent">项目源码 ↗</a>
+<button class="preview" data-demo="p1">切换问答样例 ＋</button></div></article>
+<article class="feature" id="p7" data-kind="2">
+<div class="cover pine"><img src="art/pine.png" alt="松间礼物桌面程序界面"></div><div class="info"><small>C# / OpenGL</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/pine">松间礼物 · 三维照片工坊</a></h3>
+<p>用 C# 和 OpenGL 将照片变成三维挂件。支持自由圈选、实时旋转和缩放，可导出 PNG、循环 GIF 与带 8 秒旋转动画的 GLB 模型。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/pine">项目源码 ↗</a>
+<button class="preview" data-demo="p7">放大界面 ＋</button></div></article>
+<article class="feature" id="p2" data-kind="2">
+<div class="cover follow"><img src="art/followup.png" alt="随访管理台合成数据界面"></div><div class="info"><small>AI 协作</small>
+<h3><a href="https://github.com/jackyyhhjj/followup-workbench">慢病随访工作台  ·  协作与审计</a></h3>
+<p>用 Spring Boot、Vue 和 MySQL 实现医生建单、患者反馈与医生复核。同一版本并发提交时<strong>仅一次生效</strong>，其余返回 HTTP 409。管理员可按时间追溯每次操作。</p>
+<a href="https://github.com/jackyyhhjj/followup-workbench">项目源码 ↗</a>
+<button class="preview" data-demo="p2">放大界面 ＋</button></div></article>
+<article class="feature" id="p0" data-kind="1">
+<div class="cover glow"><img src="art/fx0.jpg" alt=""><img src="art/fx1.jpg" alt=""><img src="art/fx3.jpg" alt=""></div><div class="info"><small>MediaPipe  /  ONNX Runtime</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/palm">掌间  ·  实时双手追踪与手势交互</a></h3>
+<p>用 MediaPipe 跟踪双手 42 个关键点，以高斯核岭回归辅助识别并驱动指尖特效。握拳、张掌和剪刀手共 90 张留出图片，单帧识别正确数由 <strong>73 张增至 83 张</strong>。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/palm">项目源码 ↗</a>
+<a href="#play">体验光效 ↑</a></div></article>
+<article class="feature" id="p3" data-kind="1">
+<div class="cover cache"><div><small>单层解码　/　ms per token</small><b>111.24 <i>→</i> 1.06</b><span>全量重算　 /　 预分配缓存</span></div></div><div class="info"><small>AI 协作  /  PyTorch</small>
+<h3><a href="https://github.com/jackyyhhjj/qwen-kv-lab">Qwen2.5  ·  单层注意力与 KV 缓存</a></h3>
+<p>加载 0.5B 模型第 0 层权重，实现分组查询注意力和旋转位置编码。CPU 单线程、512 token 前缀下，由全量重算改用预分配缓存，单层解码中位耗时从 <strong>111.24 降至 1.06 ms/token</strong>。</p>
+<a href="https://github.com/jackyyhhjj/qwen-kv-lab">项目源码 ↗</a>
+<a href="attention.html#featured">交互实验 ↗</a>
+</div></article>
+<article class="feature" id="p4" data-kind="1">
+<div class="cover scores"><div style="--h:74.7%">83%<span>基座</span></div><div style="--h:79.2%">88%<span>SFT</span></div><div style="--h:79.2%">88%<span>DPO</span></div></div><div class="info"><small>课程实验  /  LoRA  /  DPO</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/qwen-post-training">Qwen2.5-0.5B · 中文情感分类</a></h3>
+<p>用 LoRA 做监督微调（SFT），约 0.22% 的参数参与训练。固定测试 100 条 ChnSentiCorp 样本，分类准确率由 <strong>83% 升至 88%</strong>，再用 32 组偏好对做 DPO 后持平。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/qwen-post-training">项目源码 ↗</a>
+</div></article>
+<article class="compact" id="p5" data-kind="1">
+<div class="info"><small>课程项目  /  MediaPipe  /  PyTorch</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/sign-sentence">动语  ·  连续手语句子识别</a></h3>
+<p>从 492 段视频提取关键点，用多尺度时序卷积和注意力池化识别手语。支持摄像头和视频文件，输出 <strong>101 类句级预测</strong>。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/sign-sentence">项目源码 ↗</a>
+</div></article>
+<article class="compact" id="p6" data-kind="1">
+<div class="info"><small>Node.js</small>
+<h3><a href="https://github.com/jackyyhhjj/agnes-local-agent">Agnes · 本地中文智能体</a></h3>
+<p>接入 OpenAI 兼容接口，保存中文多轮对话记录，用 Node.js 调度后台定时任务。</p>
+<a href="https://github.com/jackyyhhjj/agnes-local-agent">项目源码 ↗</a>
+</div></article>
+<article class="compact" id="p8" data-kind="2">
+<div class="info"><small>NAudio / FFmpeg</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/recorder">轻录屏 · Windows 音视频采集</a></h3>
+<p>用 NAudio 采集系统声与麦克风音频，配合 FFmpeg 输出 H.264 编码的 MP4。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/recorder">项目源码 ↗</a>
+</div></article>
+<article class="compact" id="p9" data-kind="2">
+<div class="info"><small>React / Express / SQLite</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/vote">移动端投票</a></h3>
+<p>用 Express 和 SQLite 实现投票创建、限次与结果统计，支持管理员提前结束投票。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/vote">项目源码 ↗</a>
+</div></article>
+<article class="compact" id="wheel" data-kind="2"><div class="info"><small>JavaScript / Canvas</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/wheel">好运转盘 · 互动抽奖</a></h3><p>从参与名单中等概率抽取一人，用转盘揭晓结果并展示头像与昵称。公开版使用虚构名单。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/wheel">项目源码 ↗</a>
+</div></article>
+<article class="compact" id="p10" data-kind="3">
+<div class="info"><small>STM32 / Keil</small>
+<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/greenhouse">大棚环境监测</a></h3>
+<p>使用 Keil 编译和下载 STM32 固件，在开发板上完成环境检测原型调试。</p>
+<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/greenhouse">项目说明 · 暂无源码 ↗</a>
+</div></article>
+<article class="compact" id="p11" data-kind="2">
+<div class="info"><small>Astro / GitHub Actions</small>
+<h3><a href="https://github.com/jackyyhhjj/jackyyhhjj.github.io/tree/main/public/resume">技术博客与作品集</a></h3>
+<p>Astro 建站，GitHub Actions 自动发布文章与 KV 缓存交互演示。</p>
+<a href="https://github.com/jackyyhhjj/jackyyhhjj.github.io/tree/main/public/resume">项目源码 ↗</a>
+</div></article>
+</div></section><div class="duo"><section id="profile">
+<div class="heading">
+<small>02 / PRACTICE</small>
 <h2>核心能力</h2>
 </div>
 <div>
@@ -54,7 +155,7 @@
 </section>
 <section id="personal">
 <div class="heading">
-<small>02 / SKILLS</small>
+<small>03 / SKILLS</small>
 <h2>个人能力</h2>
 </div>
 <div>
@@ -80,9 +181,27 @@
 </div>
 </div>
 </section>
+</div><div class="duo"><section id="experience">
+<div class="heading">
+<small>04 / EXPERIENCE</small>
+<h2>实习经历</h2>
+</div>
+<div>
+<article>
+<small>2026.12 至今　 /　 预计 2027.06 结束</small>
+<h3>天津市人社局再生资源研究所</h3>
+<p>科研助理</p>
+</article>
+<article>
+<small>2024.07 – 2024.08　 /　 暑期兼职</small>
+<h3>有道图文</h3>
+<p>AI 数据标注与审查</p>
+</article>
+</div>
+</section>
 <section id="campus">
 <div class="heading">
-<small>03 / CAMPUS</small>
+<small>05 / CAMPUS</small>
 <h2>在校任职</h2>
 </div>
 <div>
@@ -108,116 +227,7 @@
 </div>
 </div>
 </section>
-<section id="experience">
-<div class="heading">
-<small>04 / EXPERIENCE</small>
-<h2>实习经历</h2>
-</div>
-<div>
-<article>
-<small>2026.12 至今　 /　 预计 2027.06 结束</small>
-<h3>天津市人社局再生资源研究所</h3>
-<p>科研助理</p>
-</article>
-<article>
-<small>2024.07 – 2024.08　 /　 暑期兼职</small>
-<h3>有道图文</h3>
-<p>AI 数据标注与审查</p>
-</article>
-</div>
-</section>
-<section id="work">
-<div class="heading">
-<small>05 / PROJECTS</small>
-<h2>代表项目</h2><a class="all" href="https://github.com/jackyyhhjj/applied-ai-lab">GitHub 作品库 ↗</a>
-</div>
-<div>
-<div class="filters">
-<button aria-pressed="true" data-type="0">全部 13</button>
-<button aria-pressed="false" data-type="1">AI 应用</button>
-<button aria-pressed="false" data-type="2">软件工程</button>
-<button aria-pressed="false" data-type="3">嵌入式</button>
-</div>
-<article id="p0" data-kind="1">
-<small>01　 /　 MediaPipe  /  ONNX Runtime</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/palm">掌间  ·  实时双手追踪与手势交互</a></h3>
-<p>用 MediaPipe 跟踪双手 42 个关键点，以高斯核岭回归辅助识别并驱动指尖特效。握拳、张掌和剪刀手共 90 张留出图片，单帧识别正确数由 <strong>73 张增至 83 张</strong>。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/palm">项目源码 ↗</a>
-</article>
-<article id="p1" data-kind="1">
-<small>02　 /　 课程项目  /  Python  /  SQLite</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/campus-agent">校园事务智能体  ·  知识检索与办理</a></h3>
-<p>用中文字符二元组 TF-IDF 检索，扩展别名并设置拒答阈值。以状态机控制人工确认，用 SQLite 防止重复办理。24 条固定用例中，检索与拒答命中由 <strong>20 条增至 23 条</strong>。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/campus-agent">项目源码 ↗</a>
-</article>
-<article id="p2" data-kind="2">
-<small>03　 /　 AI 协作</small>
-<h3><a href="https://github.com/jackyyhhjj/followup-workbench">慢病随访工作台  ·  协作与审计</a></h3>
-<p>用 Spring Boot、Vue 和 MySQL 实现医生建单、患者反馈与医生复核。同一版本并发提交时<strong>仅一次生效</strong>，其余返回 HTTP 409。管理员可按时间追溯每次操作。</p>
-<a href="https://github.com/jackyyhhjj/followup-workbench">项目源码 ↗</a>
-</article>
-<article id="p3" data-kind="1">
-<small>04　 /　 AI 协作  /  PyTorch</small>
-<h3><a href="https://github.com/jackyyhhjj/qwen-kv-lab">Qwen2.5  ·  单层注意力与 KV 缓存</a></h3>
-<p>加载 0.5B 模型第 0 层权重，实现分组查询注意力和旋转位置编码。CPU 单线程、512 token 前缀下，由全量重算改用预分配缓存，单层解码中位耗时从 <strong>111.24 降至 1.06 ms/token</strong>。</p>
-<a href="https://github.com/jackyyhhjj/qwen-kv-lab">项目源码 ↗</a>
-<a href="attention.html#featured">交互实验 ↗</a>
-</article>
-<article id="p4" data-kind="1">
-<small>05　 /　 课程实验  /  LoRA  /  DPO</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/qwen-post-training">Qwen2.5-0.5B  ·  中文情感分类与偏好优化</a></h3>
-<p>用 LoRA 做监督微调（SFT），约 0.22% 的参数参与训练。固定测试 100 条 ChnSentiCorp 样本，分类准确率由 <strong>83% 升至 88%</strong>，再用 32 组偏好对做 DPO 后持平。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/qwen-post-training">项目源码 ↗</a>
-</article>
-<article id="p5" data-kind="1">
-<small>06　 /　 课程项目  /  MediaPipe  /  PyTorch</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/sign-sentence">动语  ·  连续手语句子识别</a></h3>
-<p>从 492 段视频提取关键点，用多尺度时序卷积和注意力池化识别手语。支持摄像头和视频文件，输出 <strong>101 类句级预测</strong>。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/sign-sentence">项目源码 ↗</a>
-</article>
-<article id="p6" data-kind="1">
-<small>07　 /　 Node.js</small>
-<h3><a href="https://github.com/jackyyhhjj/agnes-local-agent">Agnes · 本地中文智能体</a></h3>
-<p>接入 OpenAI 兼容接口，保存中文多轮对话记录，用 Node.js 调度后台定时任务。</p>
-<a href="https://github.com/jackyyhhjj/agnes-local-agent">项目源码 ↗</a>
-</article>
-<article id="p7" data-kind="2">
-<small>08　 /　 C# / OpenGL</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/pine">松间礼物 · 三维照片工坊</a></h3>
-<p>用 C# 和 OpenGL 制作三维照片场景，可导出 PNG、GIF 和带动画的 GLB。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/pine">项目源码 ↗</a>
-</article>
-<article id="p8" data-kind="2">
-<small>09　 /　 NAudio / FFmpeg</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/recorder">轻录屏 · Windows 音视频采集</a></h3>
-<p>用 NAudio 采集系统声与麦克风音频，配合 FFmpeg 输出 H.264 编码的 MP4。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/recorder">项目源码 ↗</a>
-</article>
-<article id="p9" data-kind="2">
-<small>10　 /　 React / Express / SQLite</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/vote">移动端投票</a></h3>
-<p>用 Express 和 SQLite 实现投票创建、限次与结果统计，支持管理员提前结束投票。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/vote">项目源码 ↗</a>
-</article>
-<article id="wheel" data-kind="2"><small>11　 /　 JavaScript / Canvas</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/wheel">好运转盘 · 互动抽奖</a></h3><p>从参与名单中等概率抽取一人，用转盘揭晓结果并展示头像与昵称。公开版使用虚构名单。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/wheel">项目源码 ↗</a>
-</article>
-<article id="p10" data-kind="3">
-<small>12　 /　 STM32 / Keil</small>
-<h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/greenhouse">大棚环境监测</a></h3>
-<p>使用 Keil 编译和下载 STM32 固件，在开发板上完成环境检测原型调试。</p>
-<a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/greenhouse">项目说明 · 暂无源码 ↗</a>
-</article>
-<article id="p11" data-kind="2">
-<small>13　 /　 Astro / GitHub Actions</small>
-<h3><a href="https://github.com/jackyyhhjj/jackyyhhjj.github.io/tree/main/public/resume">技术博客与作品集</a></h3>
-<p>Astro 建站，GitHub Actions 自动发布文章与 KV 缓存交互演示。</p>
-<a href="https://github.com/jackyyhhjj/jackyyhhjj.github.io/tree/main/public/resume">项目源码 ↗</a>
-</article>
-</div>
-</section>
-<section id="next">
+</div><section id="next">
 <div class="heading">
 <small>06 / NEXT</small>
 <h2>下一步计划</h2>
@@ -233,6 +243,13 @@
 </div>
 </div>
 </section>
-</div></main><footer id="contact"><div class="wrap">
+</main>
+<dialog aria-labelledby="preview-title"><form method="dialog"><b id="preview-title">项目预览</b><button>关闭 ×</button></form>
+<img id="large" alt="项目界面" hidden>
+<div id="samples" hidden><small>教学知识库 · 本地检索结果回放</small>
+<div class="questions"><button>饭卡丢了怎么办？</button><button>图书馆几点关门？</button><button>怎么预约自习座位？</button><button>明天会下雨吗？</button></div>
+<div aria-live="polite"><b id="source"></b><p id="answer"></p></div></div>
+</dialog><footer id="contact"><div class="wrap">
 <small>07 / CONTACT</small><h2>联系我</h2><div class="contacts"><div><small>微信</small><span>orckiller</span><button aria-label="复制微信" data-copy="orckiller">复制</button></div><div><small>手机</small><a href="tel:+8618124799522">18124799522 ↗</a><button aria-label="复制手机" data-copy="18124799522">复制</button></div><div><small>QQ</small><span>2811565746</span><button aria-label="复制QQ" data-copy="2811565746">复制</button></div><div><small>邮箱</small><a href="mailto:xingchenyuhongjia66@gmail.com">xingchenyuhongjia66@gmail.com ↗</a><button aria-label="复制邮箱" data-copy="xingchenyuhongjia66@gmail.com">复制</button></div></div><p role="status" id="notice"></p>
 <div class="bottom"><span>天津城建大学 · 计算机与信息工程学院　/　预计 2027 年 6 月毕业</span><a href="/">技术博客 ↗</a><a href="https://github.com/jackyyhhjj">GitHub ↗</a><a href="#top">回到顶部 ↑</a></div></div></footer></body></html>
+
