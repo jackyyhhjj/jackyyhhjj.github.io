@@ -1,15 +1,18 @@
 window.RESUME_DATA = {
   "name": "于鸿嘉",
   "latinName": "Hongjia Yu",
-  "role": "软件开发 / 测试开发 / AI 应用 / 嵌入式",
-  "summary": "实践过 Python 应用开发、接口联调与回归测试，也做过 STM32 环境检测和 Qwen 模型训练。GitHub 收录代码、实验结果和交互演示。",
+  "role": "AI 应用开发 / 软件工程",
+  "summary": "开发过校园事务智能体和实时手势交互系统，具备模型微调、性能评测与前后端联调经验。",
   "contactEmail": "xingchenyuhongjia66@gmail.com",
   "githubUrl": "https://github.com/jackyyhhjj",
   "blogUrl": "https://jackyyhhjj.github.io/",
   "pdfUrl": "./resume.pdf",
   "awards": [
+    "大学生科技创新大赛金奖",
     "大学生创业大赛金奖",
-    "返家乡社会实践金奖"
+    "返家乡社会实践金奖",
+    "校直播助农视频设计金奖",
+    "校摄影大赛金奖"
   ],
   "education": [
     {
@@ -116,7 +119,8 @@ window.RESUME_DATA = {
         "Tool Calling",
         "Streamlit",
         "SQLite"
-      ]
+      ],
+      "url": "https://github.com/jackyyhhjj/applied-ai-lab/tree/main/campus-agent"
     },
     {
       "title": "STM32 农业大棚检测系统",
@@ -146,7 +150,8 @@ window.RESUME_DATA = {
         "PEFT",
         "LoRA",
         "SFT / DPO"
-      ]
+      ],
+      "url": "https://github.com/jackyyhhjj/applied-ai-lab/tree/main/qwen-post-training"
     },
     {
       "title": "动语 · 连续手语句子识别",
@@ -162,7 +167,8 @@ window.RESUME_DATA = {
         "MediaPipe",
         "OpenCV",
         "时序建模"
-      ]
+      ],
+      "url": "https://github.com/jackyyhhjj/applied-ai-lab/tree/main/sign-sentence"
     },
     {
       "title": "Agnes Local Agent",
