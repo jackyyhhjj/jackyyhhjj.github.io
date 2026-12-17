@@ -1,72 +1,94 @@
-const filters = document.querySelectorAll('[data-type]');
-for (const button of filters) button.onclick=()=>{
-  for (const b of filters) b.setAttribute('aria-pressed', String(b===button));
-  for (const p of document.querySelectorAll('[data-kind]'))
-    p.hidden=button.dataset.type!=='0' && button.dataset.type!==p.dataset.kind;
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const filters=all('[data-type]');
+filters.forEach(b=>b.onclick=()=>{
+ for(const f of filters)f.setAttribute('aria-pressed',f===b);
+ for(const article of all('[data-kind]'))article.hidden=b.dataset.type!=='0'&&article.dataset.kind!==b.dataset.type;
+});
+function revealHash(){
+ const el=document.getElementById(location.hash.slice(1));
+ if(el?.hidden&&el.matches('[data-kind]')){filters[0].click();el.scrollIntoView()}
+}
+window.addEventListener('hashchange',revealHash);
+revealHash();
+let timeout;
+for(const b of all('[data-copy]'))b.onclick=async()=>{
+ const value=b.dataset.copy;
+ let ok=false;
+ try{await navigator.clipboard.writeText(value);ok=true}catch{
+  const field=document.createElement('textarea');
+  field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);
+  field.select();try{ok=document.execCommand('copy')}catch{}field.remove();b.focus({preventScroll:true});
+ }
+ $('#notice').textContent=ok?b.getAttribute('aria-label').slice(2)+'已复制':'请长按或选中号码、邮箱复制';
+ clearTimeout(timeout);timeout=setTimeout(()=>$('#notice').textContent='',3500);
 };
-document.querySelector('figcaption a').onclick=()=>filters[0].click();
-const canvas=document.querySelector('canvas'), c=canvas.getContext('2d');
-const pause=document.querySelector('#pause');
-let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, visible=true;
-let angle=0,target=0,time=0,last=0,frame;
-const joints=[[312,427],[230,361],[187,298],[138,258],[94,231],
- [235,248],[213,167],[203,113],[195,68],
- [303,232],[302,145],[303,85],[306,36],
- [362,241],[378,160],[388,111],[398,70],
- [414,269],[443,210],[460,172],[478,143]];
-let seed=13;
-function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
-const cloud=[],edges=[];
-function bone(a,b,width,end){
- const [x,y]=joints[a],[u,v]=joints[b],len=Math.hypot(u-x,v-y);
- edges.push([a,b]);
- for(let i=0;i<len*width*.24;i++){
-  const t=rand(),r=width+(end-width)*t,phi=rand()*Math.PI*2;
-  const w=Math.cos(phi)*r;
-  cloud.push([x+t*(u-x)+(v-y)*w/len,y+t*(v-y)-(u-x)*w/len,r*Math.sin(phi),rand()]);
- }
+const nav=all('nav a[href^="#"]').slice(1);
+function scrollState(){
+ const h=document.documentElement.scrollHeight-innerHeight;
+ $('#progress').style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,h))+')';
+ const active=h-scrollY<10?nav.at(-1):nav.filter(a=>$(a.hash).getBoundingClientRect().top<160).pop();
+ nav.forEach(a=>a.classList.toggle('active',a===active));
 }
-for(let i=1;i<21;i++){
- const base=i%4===1;
- bone(base?0:i-1,i,base?37:20-(i%4||4)*1.5,base?22:15-(i%4||4));
+addEventListener('scroll',scrollState,{passive:true});scrollState();
+const appear=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){e.target.classList.add('arrive');appear.unobserve(e.target)}
+});
+for(const el of all('article,.row,.heading'))appear.observe(el);
+
+// Generate three point clouds in a shared coordinate system.
+const cv=$('canvas'),ctx=cv.getContext('2d'),tau=2*Math.PI,{cos,sin}=Math;
+const n=innerWidth<780?6800:13000, points=[],batches=12;
+const joints=[[312,427],[230,361],[187,298],[138,258],[94,231],[235,248],[213,167],[203,113],[195,68],[303,232],[302,145],[303,85],[306,36],[362,241],[378,160],[388,111],[398,70],[414,269],[443,210],[460,172],[478,143]];
+let seed=66;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let i=0;i<n;i++){
+ const u=i/n*tau,v=(i%110)/110*tau,noise=random()**9*66;
+ const a=1.5*u,r=76+21*cos(3*u)+noise;
+ const R=267+r*cos(v)*cos(a)-42*sin(v)*sin(a)+40*sin(3*u);
+ const ring=[R*cos(u),R*sin(u),r*cos(v)*sin(a)+42*sin(v)*cos(a)+142*cos(3*u)];
+ const j=1+i%20,A=j%4===1?joints[0]:joints[j-1],B=joints[j],s=random(),w=(j%4===1?33:13)+noise*.35;
+ const hand=[(A[0]+(B[0]-A[0])*s-288+w*cos(v))*1.82,(A[1]+(B[1]-A[1])*s-236+w*.33*sin(v))*1.82,w*sin(v)];
+ const cube=[(i%24-11.5)*23,(Math.floor(i/24)%24-11.5)*23,(Math.floor(i/576)-Math.floor(n/1152))*23];
+ points.push({shapes:[ring,hand,cube],u,v,seed:random(),xyz:[...ring]});
 }
-for(let i=0;i<4200;i++){
- let t=rand(),a=rand()*6.283;
- cloud.push([315+(106-42*t)*Math.cos(a),245+174*t,36*Math.sin(a),rand()]);
-}
-edges.push([5,9],[9,13],[13,17]);
-function draw(){
- c.clearRect(0,0,600,540);
- c.fillStyle='#36756a';
- for(let i=20;i<600;i+=20)for(let j=20;j<540;j+=20)c.fillRect(i,j,1,1);
- const yaw=angle+.22*Math.sin(time*.00067),cs=Math.cos(yaw),sn=Math.sin(yaw);
- const x=(u,z)=>(u-300)*cs+300+z*sn;
- c.fillStyle='#8bf5c6';
- for(const [u,v,z,o] of cloud){
-  c.globalAlpha=(.22+o*.65)*(z>0?1:.49);
-  c.fillRect(x(u,z),v,1.65,1.65);
+let mode=0,playing=!reduce.matches,visible=true,frame=0,last=0,t=0,mx=0,my=0;
+function draw(snap){
+ ctx.clearRect(0,0,1000,900);
+ ctx.globalCompositeOperation='lighter';
+ const yaw=mx+.28*sin(t*.47)+(mode===2?.64:0),pitch=my+[.62,0,.42][mode]+.1*cos(t*.5);
+ const cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch);
+ const roll=mode===0?t*.11-.35:0,cr=cos(roll),sr=sin(roll);
+ for(let k=0;k<batches;k++){
+  const h=k/(batches-1);
+  ctx.fillStyle='hsla('+(167+h*91)+',98%,'+(69-h*9)+'%,.69)';
+  for(let i=k;i<n;i+=batches){
+   const p=points[i],q=p.xyz,d=p.shapes[mode];
+   for(let f=0;f<3;f++)q[f]+=(d[f]-q[f])*(snap?1:.13);
+   const x=q[0]*cr-q[1]*sr,y=q[0]*sr+q[1]*cr;
+   const z=q[2]+(mode===0?24*sin(5*p.u+t):0);
+   const zz=z*cy-x*sy,depth=zz*cx+y*sx,zoom=1300/(1400-depth);
+   let size=(1.1+2.5*p.seed)*zoom;
+   if(mode===2)size*=.38+1.3*(.5+.5*sin(q[0]*.009+q[1]*.012-t*2))**5;
+   ctx.fillRect(500+(x*cy+z*sy)*zoom,450+(y*cx-zz*sx)*zoom,size,size);
+  }
  }
- c.globalAlpha=1;c.strokeStyle='#cbffb4';c.lineWidth=1.4;
- for(const [a,b] of edges){
-  c.beginPath();c.moveTo(x(joints[a][0],0),joints[a][1]);c.lineTo(x(joints[b][0],0),joints[b][1]);c.stroke();
- }
- joints.forEach(([u,v],i)=>{
-  c.beginPath();c.arc(x(u,0),v,i%4?4:7,0,Math.PI*2);c.fillStyle=i%4?'#133831':'#c2ff64';c.fill();c.stroke();
-  if(i%4===0){c.font='14px monospace';c.fillStyle='#deffce';c.fillText(String(i).padStart(2,'0'),x(u,0)+12,v-5)}
- });
- c.fillStyle='#aff1d3';c.font='14px monospace';c.fillText('PALM  /  01',24,34);
- c.fillText('LANDMARKS     21',24,505);c.fillText('骨架示意',510,505);
+ ctx.globalCompositeOperation='source-over';
 }
 function tick(now){
- if(now-last>32){time+=Math.min(60,now-last);last=now;angle+=(target-angle)*.13;draw()}
+ if(now-last>32){t+=Math.min(55,now-last)/1000;last=now;draw(false)}
  frame=requestAnimationFrame(tick);
 }
 function sync(){
- cancelAnimationFrame(frame);pause.textContent=playing?'暂停动效':'播放动效';
- if(playing&&visible)frame=requestAnimationFrame(tick);else draw();
+ cancelAnimationFrame(frame);$('#pause').textContent=playing?'暂停动效':'播放动效';
+ if(playing&&visible)frame=requestAnimationFrame(tick);else draw(true);
 }
-pause.onclick=()=>{playing=!playing;sync()};
-canvas.onpointermove=e=>{target=(e.offsetX/canvas.clientWidth-.5)*1.6};
-canvas.onpointerleave=()=>target=0;
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
-sync();
+for(const b of all('[data-mode]'))b.onclick=()=>{
+ mode=Number(b.dataset.mode);all('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(!playing)draw(true);
+};
+$('#pause').onclick=()=>{playing=!playing;sync()};
+cv.onpointermove=e=>{mx=e.offsetX/cv.clientWidth-.5;my=(e.offsetY/cv.clientHeight-.5)*.7};
+cv.onpointerleave=()=>mx=my=0;
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(cv);
+draw(true);sync();
