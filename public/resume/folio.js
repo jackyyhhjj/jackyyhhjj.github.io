@@ -37,67 +37,6 @@ const appear=new IntersectionObserver(entries=>{
 for(const el of all('article,.row,.heading'))appear.observe(el);
 
 
-// Reuse Palm's pre-rendered textures. Fetch only the selected sequence.
-const stage=$('.stage'), hand=$('.hand'), orb=$('#orb'), pause=$('#pause');
-let current=2, running=!reduce.matches, visible=false, timer, index=0;
-const textures=new Map();
-async function sequence(id){
- if(!textures.has(id))textures.set(id,(async()=>{
-  const response=await fetch('art/fx'+id+'.bin');
-  if(!response.ok)throw new Error('Frames unavailable');
-  const buf=await response.arrayBuffer(),view=new DataView(buf),urls=[];
-  for(let i=0;i<buf.byteLength;){
-   const n=view.getUint32(i,true);i+=4;
-   urls.push(URL.createObjectURL(new Blob([buf.slice(i,i+n)],{type:'image/jpeg'})));
-   i+=n;
-  }
-  return urls;
- })());
- return textures.get(id);
-}
-let turn=0;
-async function sync(){
- const token=++turn;
- clearInterval(timer);
- pause.textContent=running?'Ⅱ':'▶';
- pause.setAttribute('aria-label',running?'暂停动效':'播放动效');
- if(!visible||!running||document.hidden)return;
- try{
-  const frames=await sequence(current);
-  if(token!==turn)return;
-  timer=setInterval(()=>{index=(index+1)%frames.length;orb.src=frames[index]},125);
- }catch{
-  if(token===turn){textures.delete(current);running=false;sync()}
- }
-}
-for(const b of all('[data-mode]'))b.onclick=()=>{
- current=+b.dataset.mode;index=0;
- all('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));
- orb.src='art/fx'+current+'.jpg';orb.alt=b.textContent;
- $('#play').style.setProperty('--tone',['#69ceff','#ffc45b','#ce98ff','#69ffd3'][current]);
- sync();
-};
-pause.onclick=()=>{running=!running;sync()};
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(stage);
-document.addEventListener('visibilitychange',sync);
-sync();
-let x=51,y=44;
-function move(a,b){
- x=Math.max(28,Math.min(72,a));y=Math.max(37,Math.min(55,b));
- hand.style.left=x+'%';hand.style.top=y+'%';
-}
-function drag(e){
- const r=stage.getBoundingClientRect();
- move(100*(e.clientX-r.left)/r.width,100*(e.clientY-r.top)/r.height)
-}
-stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag(e)};
-stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)};
-stage.onkeydown=e=>{
- if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
- e.preventDefault();
- if(e.key==='Home')move(51,44);
- else move(x+(e.key==='ArrowRight'?4:e.key==='ArrowLeft'?-4:0),y+(e.key==='ArrowDown'?3:e.key==='ArrowUp'?-3:0));
-};
 const dialog=$('dialog');
 const results=[
  ['K3 · 校园卡挂失与补办','校园卡遗失后先在校园卡服务页办理挂失，再携带学生证到明理楼一层服务台申请补卡。受理时间为工作日 09:00—16:30。'],
@@ -118,3 +57,138 @@ for(const btn of all('[data-demo]'))btn.onclick=()=>{
  dialog.showModal();
 };
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+
+const reel=$('#reel'),video=$('#reel video');
+$('#show-reel').onclick=()=>{
+ reel.showModal();
+ video.play().catch(()=>{});
+};
+reel.onclose=()=>video.pause();
+reel.onclick=e=>{if(e.target===reel)reel.close()};
+
+// Sample the available Chinese font once, then keep the same particles across words.
+const field=$('#field'),canvas=$('#field canvas'),ctx=canvas.getContext('2d');
+const labels=['于鸿嘉','AI','人工智能','软件工程'];
+const count=innerWidth<760?3500:6200;
+const mask=document.createElement('canvas');
+mask.width=1200;mask.height=460;
+const ink=mask.getContext('2d',{willReadFrequently:true});
+let seed=379;
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+function shape(word){
+ ink.clearRect(0,0,1200,460);
+ const font='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif';
+ ink.font='900 300px '+font;
+ ink.font='900 '+Math.min(word==='AI'?410:300,300*1030/ink.measureText(word).width)+'px '+font;
+ ink.textAlign='center';
+ const m=ink.measureText(word);
+ ink.fillText(word,600,230+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+ const pixels=ink.getImageData(0,0,1200,460).data,coords=[];
+ for(let x=0;x<1200;x+=2)for(let y=0;y<460;y+=2)
+  if(pixels[(y*1200+x)*4+3]>100)coords.push([x-600,y-230]);
+ return Array.from({length:count},(_,i)=>{
+  const base=coords[Math.floor((i+rnd())*coords.length/count)]||[0,0];
+  return [base[0]+rnd()*3,base[1]+rnd()*3];
+ });
+}
+const targets=labels.map(shape);
+const points=targets[0].map(([x,y],i)=>{
+ const mist=i%11===0,phase=rnd()*6.28;
+ return {x,y,vx:0,vy:0,phase,r:mist?rnd()*1.7+1:rnd()*3.2+1.9,offset:mist?rnd()**2*125:0};
+});
+let index=0,active=false,raf=0,last=0,scale=1,down=null,burst=0,hover=null;
+const colors=['#70e4ff','#8eceff','#abb2ff','#c499ff','#e497fa','#fffaff'];
+function draw(now,instant=false){
+ const W=canvas.width,H=canvas.height;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
+ ctx.setTransform(scale,0,0,scale,W/2,H/2);
+ ctx.globalCompositeOperation='lighter';
+ const t=reduce.matches?0:now/1000;
+ const glow=ctx.createLinearGradient(-560,0,560,0);
+ colors.slice(0,5).forEach((c,i)=>glow.addColorStop(i/4,c));
+ ctx.fillStyle=glow;
+ for(let i=0;i<count;i++){
+  const p=points[i],goal=targets[index][i],a=p.phase+t*.42;
+  const x=goal[0]+Math.sin(a)*p.offset+Math.sin(p.phase+t*1.6)*1.7;
+  const y=goal[1]+Math.cos(a)*p.offset+Math.cos(p.phase+t*1.6)*1.7;
+  let dx=0,dy=0;
+  if(hover&&now>burst){
+   const u=x-hover.x,v=y-hover.y,d2=u*u+v*v;
+   if(d2<24500){
+    const d=Math.sqrt(d2)||1,f=(156-d)*.89/d;
+    dx=u*f;dy=v*f;
+   }
+  }
+  if(instant||reduce.matches){
+   p.x=x+dx;p.y=y+dy;p.vx=p.vy=0;
+  }else{
+   const spring=now<burst?.013:.092;
+   p.vx=(p.vx+(x+dx-p.x)*spring)*.78;
+   p.vy=(p.vy+(y+dy-p.y)*spring)*.78;
+   p.x+=p.vx;p.y+=p.vy;
+  }
+  ctx.globalAlpha=p.offset?.46:.84;
+  ctx.fillRect(p.x,p.y,p.r,p.r);
+ }
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+}
+function loop(now){
+ if(!active||document.hidden||reduce.matches)return;
+ if(now-last>22){draw(now);last=now}
+ raf=requestAnimationFrame(loop);
+}
+function wake(){
+ cancelAnimationFrame(raf);
+ if(active&&!document.hidden){
+  if(reduce.matches)draw(0,true);else raf=requestAnimationFrame(loop);
+ }
+}
+new ResizeObserver(()=>{
+ const dpr=Math.min(2,devicePixelRatio||1);
+ canvas.width=Math.round(field.clientWidth*dpr);canvas.height=Math.round(field.clientHeight*dpr);
+ scale=Math.min(canvas.width/1200,canvas.height/610);
+ draw(performance.now(),true);
+}).observe(field);
+new IntersectionObserver(([e])=>{active=e.isIntersecting;wake()}).observe(field);
+document.addEventListener('visibilitychange',wake);
+reduce.addEventListener('change',wake);
+function change(next){
+ index=(next+labels.length)%labels.length;
+ $('#counter').textContent='0'+(index+1)+' / 04';
+ field.setAttribute('aria-label','切换粒子文字，当前'+labels[index]);
+ all('[data-step]').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ burst=performance.now()+165;
+ for(const p of points){
+  const a=rnd()*Math.PI*2,r=12+40*rnd();
+  p.vx=Math.cos(a)*r;p.vy=Math.sin(a)*r;
+ }
+ if(reduce.matches)draw(0,true);
+}
+function point(e){
+ const rect=canvas.getBoundingClientRect();
+ hover={x:((e.clientX-rect.left)/rect.width-.5)*canvas.width/scale,
+        y:((e.clientY-rect.top)/rect.height-.5)*canvas.height/scale};
+ if(reduce.matches)draw(performance.now(),true);
+}
+field.onpointermove=point;
+field.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ down={x:e.clientX,y:e.clientY,id:e.pointerId};field.setPointerCapture(e.pointerId);point(e);
+};
+function leave(){hover=null;if(reduce.matches)draw(0,true)}
+field.onpointerleave=leave;
+field.onpointercancel=()=>{down=null;leave()};
+field.onpointerup=e=>{
+ if(down?.id!==e.pointerId)return;
+ const dx=e.clientX-down.x,dy=e.clientY-down.y;
+ down=null;leave();
+ if(Math.abs(dy)>25&&Math.abs(dy)>Math.abs(dx))return;
+ change(index+(dx>36?-1:1));
+};
+field.onclick=e=>{if(e.detail===0)change(index+1)};
+field.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();change(index+(e.key==='ArrowLeft'?-1:1));
+ }
+};
+all('[data-step]').forEach((b,i)=>b.onclick=()=>change(i));

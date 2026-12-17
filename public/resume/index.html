@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>于鸿嘉 Hongjia Yu · AI 应用开发与软件工程</title>
 <meta name="description" content="天津城建大学人工智能本科，于鸿嘉的个人简历与项目源码。实时手势追踪、校园事务智能体、模型后训练与软件工程。">
-<link rel="stylesheet" href="folio.css?v=3">
-<script src="folio.js?v=3" defer>
+<link rel="stylesheet" href="folio.css?v=4">
+<script src="folio.js?v=4" defer>
 </script>
 </head>
 <body>
@@ -22,18 +22,12 @@
 <p>我用手势控制实时光效，也做能查流程、提交报修的校园智能体。关注大模型微调与推理优化。</p>
 <div class="buttons"><a class="primary" href="#work">查看 13 个项目　↓</a><a href="https://github.com/jackyyhhjj">GitHub ↗</a><a href="#contact">联系我 ↗</a></div>
 </div>
-<figure id="play">
-<div class="caption"><div><small>交互演示　/　掌间</small><h3>指尖光效</h3></div><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/palm">查看源码 ↗</a></div>
-<div class="stage" aria-label="拖动光效，模拟指尖移动。使用方向键也可调整位置" tabindex="0">
-<div class="hand"><img id="orb" src="art/fx2.jpg" alt="紫星黑洞">
-<svg viewBox="0 0 300 200" aria-hidden="true">
-<defs><linearGradient id="glove" x2=".3" y2="1"><stop stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity=".03"/></linearGradient></defs>
-<path fill="url(#glove)" stroke="currentColor" stroke-width="1.4" d="M86 204 Q73 183 55 154 Q47 144 43 127 L34 89 Q36 77 47 83 L65 109 L56 73 42 17 Q40 5 49 5 Q56 5 60 14 L85 71 96 87 Q94 71 104 69 Q112 67 121 81 Q128 71 140 82 L150 93 Q157 84 168 98 L193 134 Q200 145 202 162 L220 211Z"/>
-<g fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="1.3">
-<path d="M157 198 80 111 66 65 56 36 50 13M157 198 63 144 53 117 42 89M157 198 114 118 104 80 128 112 131 136M157 198 146 126 135 91 159 121 161 140M157 198 178 141 161 104 185 138 187 156M80 111 114 118 146 126 178 141M63 144 80 111 146 126 157 198"/>
-</g><circle cx="50" cy="13" r="3" fill="white"/><circle cx="56" cy="36" r="3" fill="white"/><circle cx="66" cy="65" r="3" fill="white"/><circle cx="80" cy="111" r="3" fill="white"/><circle cx="63" cy="144" r="3" fill="white"/><circle cx="53" cy="117" r="3" fill="white"/><circle cx="42" cy="89" r="3" fill="white"/><circle cx="114" cy="118" r="3" fill="white"/><circle cx="104" cy="80" r="3" fill="white"/><circle cx="128" cy="112" r="3" fill="white"/><circle cx="131" cy="136" r="3" fill="white"/><circle cx="146" cy="126" r="3" fill="white"/><circle cx="135" cy="91" r="3" fill="white"/><circle cx="159" cy="121" r="3" fill="white"/><circle cx="161" cy="140" r="3" fill="white"/><circle cx="178" cy="141" r="3" fill="white"/><circle cx="161" cy="104" r="3" fill="white"/><circle cx="185" cy="138" r="3" fill="white"/><circle cx="187" cy="156" r="3" fill="white"/><circle cx="157" cy="198" r="3" fill="white"/><circle cx="92" cy="171" r="3" fill="white"/></svg></div></div>
-<div class="hint">拖动光效模拟指尖移动</div>
-<div class="modes"><button data-mode="2" aria-pressed="true"><img alt="" src="art/fx2.jpg">紫星黑洞</button><button data-mode="0" aria-pressed="false"><img alt="" src="art/fx0.jpg">蓝焰电浆</button><button data-mode="1" aria-pressed="false"><img alt="" src="art/fx1.jpg">日轮法阵</button><button data-mode="3" aria-pressed="false"><img alt="" src="art/fx3.jpg">流萤星团</button><button id="pause" aria-label="暂停动效">Ⅱ</button></div></figure></div><div class="prizes" id="awards">
+<figure id="play" aria-label="粒子签名">
+<div class="sign-label"><span>HONGJIA YU</span><span id="counter">01 / 04</span></div>
+<button id="field" aria-label="切换粒子文字，当前于鸿嘉"><canvas aria-hidden="true">于鸿嘉</canvas></button>
+<figcaption><span class="desktop-tip">移动鼠标拨开粒子 · 点击切换</span><span class="touch-tip">轻触或左右滑动切换</span>
+<div class="steps"><button data-step="0" aria-label="切换至于鸿嘉" aria-pressed="true"></button><button data-step="1" aria-label="切换至AI" aria-pressed="false"></button><button data-step="2" aria-label="切换至人工智能" aria-pressed="false"></button><button data-step="3" aria-label="切换至软件工程" aria-pressed="false"></button></div></figcaption></figure></div>
+<div class="prizes" id="awards">
 <b>荣誉奖项</b>
 <span>大学生科技创新大赛金奖</span>
 <span>大学生创业大赛金奖</span>
@@ -72,11 +66,11 @@
 <a href="https://github.com/jackyyhhjj/followup-workbench">项目源码 ↗</a>
 <button class="preview" data-demo="p2">放大界面 ＋</button></div></article>
 <article class="feature" id="p0" data-kind="1">
-<div class="cover glow"><img src="art/fx0.jpg" alt=""><img src="art/fx1.jpg" alt=""><img src="art/fx3.jpg" alt=""></div><div class="info"><small>MediaPipe  /  ONNX Runtime</small>
+<div class="cover glow"><img src="art/trinity.jpg" alt="苍、赫、茈的经典、光影和动画三种风格对比" loading="lazy"></div><div class="info"><small>MediaPipe  /  ONNX Runtime</small>
 <h3><a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/palm">掌间  ·  实时双手追踪与手势交互</a></h3>
-<p>用 MediaPipe 跟踪双手 42 个关键点，以高斯核岭回归辅助识别并驱动指尖特效。握拳、张掌和剪刀手共 90 张留出图片，单帧识别正确数由 <strong>73 张增至 83 张</strong>。</p>
+<p>跟踪双手 42 个关键点，通过手势控制苍、赫、茈的蓄力、融合与发射。用高斯核岭回归辅助分类。握拳、张掌和剪刀手共 90 张留出图片，单帧识别正确数由 <strong>73 张增至 83 张</strong>。</p>
 <a href="https://github.com/jackyyhhjj/applied-ai-lab/tree/main/palm">项目源码 ↗</a>
-<a href="#play">体验光效 ↑</a></div></article>
+<button class="preview" id="show-reel">播放三种风格 ▶</button></div></article>
 <article class="feature" id="p3" data-kind="1">
 <div class="cover cache"><div><small>单层解码　/　ms per token</small><b>111.24 <i>→</i> 1.06</b><span>全量重算　 /　 预分配缓存</span></div></div><div class="info"><small>AI 协作  /  PyTorch</small>
 <h3><a href="https://github.com/jackyyhhjj/qwen-kv-lab">Qwen2.5  ·  单层注意力与 KV 缓存</a></h3>
@@ -249,7 +243,7 @@
 <div id="samples" hidden><small>教学知识库 · 本地检索结果回放</small>
 <div class="questions"><button>饭卡丢了怎么办？</button><button>图书馆几点关门？</button><button>怎么预约自习座位？</button><button>明天会下雨吗？</button></div>
 <div aria-live="polite"><b id="source"></b><p id="answer"></p></div></div>
-</dialog><footer id="contact"><div class="wrap">
+</dialog><dialog id="reel" aria-label="掌间特效演示"><form method="dialog"><b>掌间 · 苍 / 赫 / 茈</b><button>关闭 ×</button></form><video playsinline muted controls preload="none" poster="art/trinity.jpg" src="art/trinity.mp4"></video></dialog><footer id="contact"><div class="wrap">
 <small>07 / CONTACT</small><h2>联系我</h2><div class="contacts"><div><small>微信</small><span>orckiller</span><button aria-label="复制微信" data-copy="orckiller">复制</button></div><div><small>手机</small><a href="tel:+8618124799522">18124799522 ↗</a><button aria-label="复制手机" data-copy="18124799522">复制</button></div><div><small>QQ</small><span>2811565746</span><button aria-label="复制QQ" data-copy="2811565746">复制</button></div><div><small>邮箱</small><a href="mailto:xingchenyuhongjia66@gmail.com">xingchenyuhongjia66@gmail.com ↗</a><button aria-label="复制邮箱" data-copy="xingchenyuhongjia66@gmail.com">复制</button></div></div><p role="status" id="notice"></p>
 <div class="bottom"><span>天津城建大学 · 计算机与信息工程学院　/　预计 2027 年 6 月毕业</span><a href="/">技术博客 ↗</a><a href="https://github.com/jackyyhhjj">GitHub ↗</a><a href="#top">回到顶部 ↑</a></div></div></footer></body></html>
 
