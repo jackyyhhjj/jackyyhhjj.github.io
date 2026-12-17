@@ -6,14 +6,28 @@
 <link rel="canonical" href="https://jackyyhhjj.github.io/hongjia/">
 <title>于鸿嘉 Hongjia Yu · AI 应用开发与软件工程</title>
 <meta name="description" content="天津城建大学人工智能本科，于鸿嘉的个人简历与项目源码。实时手势追踪、校园事务智能体、模型后训练与软件工程。">
-<link rel="stylesheet" href="folio.css?v=5">
-<script src="folio.js?v=5" defer>
+<meta name="theme-color" content="#f8f8fb">
+<script>
+(function () {
+  let saved;
+  try { saved = localStorage.getItem('hongjia-theme'); } catch {}
+  document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+    ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="folio.css?v=6">
+<script src="folio.js?v=6" defer>
 </script>
 </head>
 <body>
 
 <header><nav class="wrap"><a class="logo" href="#top" aria-label="于鸿嘉 首页"><span>YH</span> Hongjia Yu</a>
 <a href="#work">项目</a><a href="#profile">能力</a><a href="#experience">经历</a><a href="#contact">联系</a>
+<button type="button" id="theme" aria-label="夜间模式" aria-pressed="false" title="切换夜间模式">
+<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="moon" d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button>
 <a class="pdf" href="/resume/resume.pdf?v=05805364fe2d" download="于鸿嘉_2027届_求职简历.pdf" aria-label="下载于鸿嘉的 PDF 简历">下载简历 ↓</a></nav><div id="progress"></div></header>
 <main id="top" class="wrap">
 <div class="hero"><div class="intro">

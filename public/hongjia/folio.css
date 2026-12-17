@@ -230,3 +230,33 @@ figcaption{font-size:13px;bottom:2%}
 .token-new,.legend-new{background:#ffe199}
 .token-reuse,.legend-reuse{background:#91ebce}
 .demo-note{margin-top:14px;font-size:14px}
+
+#theme{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:50%;background:white;margin-right:-12px}
+#theme:hover{border-color:var(--purple)}
+#theme .sun,[data-theme=dark] #theme .moon{display:none}
+[data-theme=dark] #theme .sun{display:inline}
+:root[data-theme=dark]{
+ color-scheme:dark;--ink:#f2f2fe;--quiet:#c3c7db;--purple:#b6a6ff;--line:#34394e;
+ --surface:#1a1e30;--control:#2b3047;--base:#101321;background:var(--base)
+}
+[data-theme=dark] header{background:#101321f5}
+[data-theme=dark] #theme{background:var(--control);color:#ffdb88}
+[data-theme=dark] :is(.feature,dialog){background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+[data-theme=dark] .feature:hover{box-shadow:0 0 0 1px #9282df,0 10px 24px #05061980}
+[data-theme=dark] :is(.logo span,.pdf,.primary,.filters [aria-pressed=true],.questions [aria-pressed=true],.demo-controls [aria-pressed=true]){background:var(--purple);color:#16132e}
+[data-theme=dark] :is(.pdf,.primary):hover{background:#d6ccff}
+[data-theme=dark] .prizes span:before{color:#ffd581}
+[data-theme=dark] #play{box-shadow:0 0 0 1px #413a67}
+[data-theme=dark] .campus{background:linear-gradient(130deg,#3a3262,#242047)}
+[data-theme=dark] .reply{background:#1a1932}
+[data-theme=dark] .pine{background:linear-gradient(130deg,#98623c,#4b2b29)}
+[data-theme=dark] .follow{background:linear-gradient(120deg,#22524d,#4a9288)}
+[data-theme=dark] .scores{background:#242b47}
+[data-theme=dark] :is(dialog form button,.questions button:not([aria-pressed=true]),.demo-controls button:not([aria-pressed=true]),.token:not(.token-new,.token-reuse,.token-origin)){background:var(--control)}
+[data-theme=dark] :is(.token-new,.token-reuse){color:#151827}
+[data-theme=dark] footer{background:#0b0e19;border-top:1px solid var(--line)}
+@media(max-width:740px){
+ nav{gap:clamp(5px,calc(10vw - 27px),13px);white-space:nowrap}
+ #theme{width:34px;height:34px;margin-right:0}
+}
+@media(max-width:360px){.pdf{padding-inline:6px}}

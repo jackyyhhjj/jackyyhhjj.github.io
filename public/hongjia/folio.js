@@ -255,3 +255,23 @@ if (location.hash === '#featured') {
   $('#p3').scrollIntoView();
   kvDemo.showModal();
 }
+
+const themeButton = $('#theme');
+const preferredTheme = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = theme;
+  themeButton.setAttribute('aria-pressed', String(dark));
+  themeButton.title = dark ? '切换日间模式' : '切换夜间模式';
+  $('meta[name="theme-color"]').content = dark ? '#101321' : '#f8f8fb';
+}
+applyTheme(document.documentElement.dataset.theme);
+themeButton.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('hongjia-theme', next); } catch {}
+});
+preferredTheme.addEventListener('change', e => {
+  try { if (localStorage.getItem('hongjia-theme')) return; } catch {}
+  applyTheme(e.matches ? 'dark' : 'light');
+});
