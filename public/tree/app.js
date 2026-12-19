@@ -1,13 +1,13 @@
 import * as T from './three.js'
 const $=s=>document.querySelector(s),main=$('main'),panel=$('section'),modal=$('dialog'),c=$('#fx'),g=c.getContext('2d'),tau=Math.PI*2
 const trees='冬青红金 霜雪银蓝 莓果粉金 暮光紫晶 琥珀香槟 薄荷糖霜 极光松林 黑金剧院 奶油云朵 星河深蓝'.split(' '),rank='普通 精良 稀有 史诗 传说 神话 隐藏'.split(' '),color=['#ffe6b6','#77edbf','#84cdff','#e8a5ff','#ffc565','#ff9aad','#ffe6a0'],levels=[0,0,1,2,2,3,3,4,4,5]
-const names='小笼包 水饺 芝麻团 砂糖橘 汤圆 豆沙卷 粽子 青团 紫薯糕 糖葫芦 珍珠奶茶 烧麦 月饼 寿桃 阳春面 凤梨酥 梅花糕 铜锅涮肉 玉兔馒头 芋泥花 橘子酥 栗子糕 山楂饼 芋圆 莲蓉桃 月宫酥 红糖糕 元宝包 冰粉 锦鲤糕 玉兔赏月 花开富贵 竹叶龙粽 三阳开泰 仙桃献瑞 红火沸腾 显眼包 躺平咸鱼 粽想摸鱼 班味奶茶 破防饺 橘势大好'.split(' ')
-let data={id:0,ids:[0,9,6,13,18],qty:[5,4,4,4,4],photos:{},size:110,thick:3,snow:true,lights:true,seed:17,draw:0},tab=0,slot=0,angle=0,zoom=1,pan=0,auto=false,immersive=false,W,H,u,hit=[],gone=new Set(),timer,muted=false,audio
+const names='小笼包 虾饺 芝麻团 砂糖橘 汤圆 豆沙卷 粽子 青团 芋头酥 糖葫芦 珍珠奶茶 烧麦 月饼 寿桃 葱油拌面 凤梨酥 梅花糕 铜锅涮肉 玉兔馒头 芋泥花 橘子酥 栗子糕 山楂饼 芋圆 莲花酥 月宫酥 红糖糍粑 元宝饺 玫瑰冰粉 锦鲤糕 玉兔赏月 花开富贵 桂花晶粽 三橘开泰 仙桃献瑞 红火沸腾 显眼包 躺平咸鱼 粽想摸鱼 班味奶茶 破防饺 橘势大好'.split(' ')
+let data={id:0,ids:[0,9,24,13,30],qty:[5,4,4,4,4],photos:{},size:110,thick:3,snow:true,lights:true,seed:17,draw:0},tab=0,slot=0,angle=0,zoom=1,pan=0,auto=false,immersive=false,W,H,u,hit=[],gone=new Set(),timer,muted=false,audio
 function note(s){clearTimeout(timer);$('#msg').textContent=s;timer=setTimeout(()=>$('#msg').textContent='',2300)}
 function tone(h=550,d=.12){if(muted)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),a=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(h,t);o.frequency.exponentialRampToValueAtTime(h*.87,t+d);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.055,t+.012);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(audio.destination);o.start();o.stop(t+d)}catch{}}
-const atlas=new Image();atlas.src='Treats.png';let pics={}
+const atlas=new Image();atlas.src='feast43.webp';let pics={}
 function draw(ctx,i,x,y,w,h){if(i<42&&atlas.naturalWidth)ctx.drawImage(atlas,i%6*256,Math.floor(i/6)*256,256,256,x,y,w,h);else if(pics[i]?.naturalWidth)ctx.drawImage(pics[i],x,y,w,h)}
-function icon(i){return i<42?'<i style="background-position:'+i%6*20+'% '+Math.floor(i/6)*100/7+'%"></i>':'<i style="background:center/contain no-repeat url('+data.photos[i]+')"></i>'}
+function icon(i){return i<=42?'<i style="background-position:'+i%6*20+'% '+Math.floor(i/6)*100/7+'%"></i>':'<i style="background:center/contain no-repeat url('+data.photos[i]+')"></i>'}
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-3,3,3,-3,.1,60),renderer=new T.WebGLRenderer({canvas:$('#screen3'),alpha:true,antialias:true,preserveDrawingBuffer:true})
 renderer.outputColorSpace=T.LinearSRGBColorSpace
 cam.position.set(0,5.6,20);cam.lookAt(0,2.8,0)
@@ -69,7 +69,7 @@ function div(cls='',parent=panel){let e=document.createElement('div');e.classNam
 function range(label,key,min,max){let e=div();let v=key==='qty'?data.qty[slot]:data[key];e.innerHTML='<small>'+label+' · '+v+'</small><input aria-label="'+label+'" type=range min='+min+' max='+max+' value='+v+'>'
  e.lastChild.oninput=ev=>{let q=+ev.target.value;if(key==='qty'){data.qty[slot]=q;arrange()}else data[key]=q;e.firstChild.textContent=label+' · '+q;tint()}}
 function wear(i){data.ids[slot]=i;arrange();paint()}
-function paint(){
+let shelf=0;function paint(){
  panel.replaceChildren();$('nav').replaceChildren()
  ;['皮肤','挂件','照片','礼物','设置'].forEach((n,i)=>btn(n,()=>{tab=i;paint();panel.scrollTop=0},i===tab?'on':'',$('nav')))
  if(!tab){
@@ -83,7 +83,13 @@ function paint(){
  btn('打乱',()=>{data.seed++;arrange()},'',ctl)
  range('选中款数量','qty',1,64-order.length+data.qty[slot])
  if(tab===2){btn('选择照片并圈选',()=>$('#file').click(),'gold');div().innerHTML='<p>照片仅在本机处理，替换选中的挂件。最多同时使用 5 款。</p>';return}
- for(let k=0;k<7;k++){div().innerHTML='<h3 style="color:'+color[k]+'">'+rank[k]+'</h3>';let box=div('grid');for(let i=k*6;i<k*6+6;i++)btn(icon(i)+names[i],()=>wear(i),data.ids[slot]===i?'sel':'',box)}
+
+ let menu=div('menu')
+ rank.forEach((n,k)=>btn(n,()=>{shelf=k;paint();panel.scrollTop=panel.querySelector('.menu').offsetTop-panel.firstChild.offsetTop},k===shelf?'on':'',menu))
+ menu.children[shelf].scrollIntoView({block:'nearest',inline:'center'})
+ let box=div('grid treats')
+ for(let i=shelf*6;i<shelf*6+6;i++)btn(icon(i)+names[i],()=>{popup(names[i]+(i>=36?' · '+['今天我最抢镜','先躺为敬','粽有空摸鱼','续命靠这杯','饺子也有心事','好事正在发芽'][i-36]:''));food.innerHTML=icon(i);btn('挂到树上',()=>{wear(i);modal.close()},'gold',actions)},data.ids[slot]===i?'sel':'',box)
+
  }else if(tab===3){
  panel.innerHTML='<center><div id=food>'+icon(42)+'</div><p>每第三份礼物都会出现隐藏款</p></center>'
  btn('拆开礼物',gift,'gold',panel.firstChild)
